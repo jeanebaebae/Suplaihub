@@ -1,6 +1,8 @@
 package com.example.suplaihub
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -10,6 +12,7 @@ import com.example.suplaihub.adapter.HomeAdapter
 import com.example.suplaihub.model.Category
 import com.example.suplaihub.model.HomeItem
 import com.example.suplaihub.model.Supplier
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
@@ -37,8 +40,37 @@ class MainActivity : AppCompatActivity() {
             adapter = homeAdapter
         }
 
+        // Tambahkan ini di dalam onCreate MainActivity
+        findViewById<LinearLayout>(R.id.searchLayout).setOnClickListener {
+            val intent = Intent(this, SearchActivity::class.java)
+            startActivity(intent)
+        }
+
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_search -> {
+                    startActivity(Intent(this@MainActivity, SearchActivity::class.java))
+                    true
+                }
+                R.id.nav_profil -> {
+                //    startActivity(Intent(this@MainActivity, ProfileActivity::class.java))
+                    true
+                }
+                R.id.nav_home -> true
+                else -> false
+            }
+        }
+
         // 3. Load data
         loadMockData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Setiap kali kembali ke halaman ini, pastikan menu Home yang menyala
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        bottomNav.selectedItemId = R.id.nav_home
     }
 
     private fun loadMockData() {
