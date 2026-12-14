@@ -1,121 +1,133 @@
 package com.example.suplaihub
 
-import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.view.View
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.suplaihub.adapter.HomeAdapter
-import com.example.suplaihub.model.Category
-import com.example.suplaihub.model.HomeItem
-import com.example.suplaihub.model.Supplier
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var homeAdapter: HomeAdapter
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_main)
 
-        // 1. Setup HomeAdapter (satu adapter untuk semua)
-        homeAdapter = HomeAdapter(
-            onDetailSupplier = { supplier ->
-                Toast.makeText(this, "Detail: ${supplier.name}", Toast.LENGTH_SHORT).show()
-            },
-            onCategoryClick = { category ->
-                // category sekarang bertipe Kategori
-                Toast.makeText(this, "Kategori: ${category.name}", Toast.LENGTH_SHORT).show()
-            }
-        )
+        val rootLayout = findViewById<View>(R.id.rootLayout)
+        val bottomNav = findViewById<View>(R.id.clientBottomNav)
+        val baseBottomNavPadding = bottomNav.paddingBottom
 
-        // 2. Pasang ke mainRecyclerView (yang ada di activity_main.xml)
-        findViewById<RecyclerView>(R.id.mainRecyclerView).apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
-            adapter = homeAdapter
-        }
-
-        // Tambahkan ini di dalam onCreate MainActivity
-        findViewById<LinearLayout>(R.id.searchLayout).setOnClickListener {
-            val intent = Intent(this, SearchActivity::class.java)
-            startActivity(intent)
-        }
-
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_search -> {
-                    startActivity(Intent(this@MainActivity, SearchActivity::class.java))
-                    true
-                }
-                R.id.nav_profil -> {
-                //    startActivity(Intent(this@MainActivity, ProfileActivity::class.java))
-                    true
-                }
-                R.id.nav_home -> true
-                else -> false
-            }
-        }
-
-        // 3. Load data
-        loadMockData()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Setiap kali kembali ke halaman ini, pastikan menu Home yang menyala
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        bottomNav.selectedItemId = R.id.nav_home
-    }
-
-    private fun loadMockData() {
-        // Data Kategori (nanti bisa dari API)
-        val listKategori = listOf(
-            Category(1, "Bahan Baku"),
-            Category(2, "Kemasan"),
-            Category(3, "Logistik"),
-            Category(4, "Mesin")
-        )
-
-        // Data Supplier (nanti bisa dari API)
-        val listSupplier = listOf(
-            Supplier(
-                id = 1,
-                name = "PT Sumber Makmur Plastindo",
-                location = "Jakarta Barat",
-                products = "Bahan Baku Plastik, HDPE, PP & Pelet",
-                moq = "100 kg"
-            ),
-            Supplier(
-                id = 2,
-                name = "CV Berkah Kemasan Mandiri",
-                location = "Tangerang",
-                products = "Karton Box Corrugated, Custom Logo",
-                moq = "500 pcs"
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            rootLayout.setPadding(bars.left, bars.top, bars.right, 0)
+            bottomNav.setPadding(
+                bottomNav.paddingLeft,
+                bottomNav.paddingTop,
+                bottomNav.paddingRight,
+                baseBottomNavPadding + bars.bottom
             )
-        )
-
-        // Susun urutan section dari atas ke bawah
-        val items = mutableListOf<HomeItem>()
-
-        items.add(HomeItem.Banner)                    // Section Banner
-        items.add(HomeItem.CategoryTitle)             // Judul "Kategori Suplai"
-        items.add(HomeItem.CategoryList(listKategori))// List Kategori (horizontal)
-        items.add(HomeItem.SupplierTitle)             // Judul "Supplier Unggulan"
-
-        // List Supplier (bisa ditambah berapapun)
-        listSupplier.forEach { supplier ->
-            items.add(HomeItem.SupplierItem(supplier))
+            insets
         }
 
-        items.add(HomeItem.Spacer)                    // Jarak bawah
+        supportFragmentManager.addOnBackStackChangedListener {
+            syncNavbarWithCurrentFragment()
+        }
 
-        // Kirim ke adapter
-        homeAdapter.setData(items)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.clientFragmentContainer, HomeFragment())
+                .commit()
+            ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.HOME)
+        } else {
+            syncNavbarWithCurrentFragment()
+        }
+
+        findViewById<View>(R.id.navHomeContainer).setOnClickListener {
+            switchToTab(HomeFragment(), ClientNavHelper.Tab.HOME)
+        }
+
+        findViewById<View>(R.id.navSearchContainer).setOnClickListener {
+            switchToTab(SearchFragment(), ClientNavHelper.Tab.SEARCH)
+        }
+
+        findViewById<View>(R.id.navAccountContainer).setOnClickListener {
+            switchToTab(ProfileFragment(), ClientNavHelper.Tab.ACCOUNT)
+        }
+    }
+
+    private fun switchToTab(fragment: Fragment, tab: ClientNavHelper.Tab) {
+        val current = supportFragmentManager.findFragmentById(R.id.clientFragmentContainer)
+        if (current != null && current::class == fragment::class) {
+            return
+        }
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+            .replace(R.id.clientFragmentContainer, fragment)
+            .commit()
+        ClientNavHelper.setActiveTab(this, tab)
+    }
+
+    fun openSearch(query: String = "", openSupplierTab: Boolean = false) {
+        val fragment = SearchFragment.newInstance(query, openSupplierTab)
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.clientFragmentContainer, fragment)
+            .addToBackStack("search")
+            .commit()
+        ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.SEARCH)
+    }
+
+    fun openSupplierDetail() {
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.clientFragmentContainer, SupplierDetailFragment())
+            .addToBackStack("supplier_detail")
+            .commit()
+        ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.NONE)
+    }
+
+    fun openCart() {
+        val current = supportFragmentManager.findFragmentById(R.id.clientFragmentContainer)
+        if (current is CartFragment) return
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.clientFragmentContainer, CartFragment())
+            .addToBackStack("cart")
+            .commit()
+        ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.NONE)
+    }
+
+    private fun syncNavbarWithCurrentFragment() {
+        val tab = when (supportFragmentManager.findFragmentById(R.id.clientFragmentContainer)) {
+            is HomeFragment -> ClientNavHelper.Tab.HOME
+            is SearchFragment -> ClientNavHelper.Tab.SEARCH
+            is ProfileFragment -> ClientNavHelper.Tab.ACCOUNT
+            else -> ClientNavHelper.Tab.NONE
+        }
+        ClientNavHelper.setActiveTab(this, tab)
     }
 }

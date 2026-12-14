@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/supplierBottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_nav_bar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="24dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="14dp">
+
+    <!-- Beranda (Dashboard) -->
+    <FrameLayout
+        android:id="@+id/navSupplierHome"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true">
+
+        <FrameLayout
+            android:id="@+id/navSupplierHomePill"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivSupplierNavHome"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="Dashboard Supplier"
+                android:src="@drawable/ic_nav_home"
+                app:tint="@color/client_text_muted" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Akun (Profil Supplier) -->
+    <FrameLayout
+        android:id="@+id/navSupplierAccount"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true">
+
+        <FrameLayout
+            android:id="@+id/navSupplierAccountPill"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivSupplierNavAccount"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="Profil Supplier"
+                android:src="@drawable/ic_nav_account"
+                app:tint="@color/client_text_muted" />
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

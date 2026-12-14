@@ -2,7 +2,42 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="maroon_bg">#5E1616</color> <!-- Warna Latar Belakang -->
-    <color name="maroon_dark">#3E0E0E</color> <!-- Warna Tombol Daftar di Splash -->
+
+    <!-- Brand & Auth -->
+    <color name="suplaihub_maroon_landing">#6A0407</color>
+    <color name="suplaihub_maroon_auth">#700508</color>
+    <color name="suplaihub_maroon_text">#750608</color>
+    <color name="suplaihub_maroon_dark">#4E0002</color>
+    <color name="suplaihub_text_dark">#1F2429</color>
+    <color name="suplaihub_hint">#9CA3AF</color>
+    <color name="suplaihub_white_90">#E6FFFFFF</color>
+    <color name="suplaihub_white_80">#CCFFFFFF</color>
+    <color name="suplaihub_overlay_dark_20">#33000000</color>
+
+    <!-- Client UI Surfaces & Text -->
+    <color name="client_bg_white">#FFFFFF</color>
+    <color name="client_bg_surface">#F8FAFC</color>
+    <color name="client_bg_catalog">#FAFAFB</color>
+    <color name="client_bg_cart">#FBFCFD</color>
+    <color name="client_bg_search">#F6F7F9</color>
+    <color name="client_border_light">#F1F5F9</color>
+    <color name="client_border_slate">#E2E8F0</color>
+    <color name="client_text_primary">#0F172A</color>
+    <color name="client_text_charcoal">#191C1D</color>
+    <color name="client_text_heading">#111827</color>
+    <color name="client_text_secondary">#475569</color>
+    <color name="client_text_muted">#64748B</color>
+    <color name="client_text_subtle">#94A3B8</color>
+    <color name="client_text_profile_muted">#555F6F</color>
+    <color name="client_green">#059669</color>
+    <color name="client_blue">#2563EB</color>
+    <color name="client_amber">#B45309</color>
+    <color name="client_rose_soft">#FDF2F2</color>
+    <color name="client_icon_box">#EDEEEF</color>
+    <color name="client_pill_gray">#F3F4F5</color>
+
+    <!-- Legacy aliases -->
+    <color name="maroon_bg">#700508</color>
+    <color name="maroon_dark">#6A0407</color>
     <color name="gray_text">#757575</color>
 </resources>

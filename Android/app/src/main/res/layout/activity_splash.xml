@@ -3,70 +3,64 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/maroon_bg"
+    android:background="@color/suplaihub_maroon_landing"
     tools:context=".SplashActivity">
 
-    <!-- LOGO (Ganti src dengan gambar logo Anda) -->
-    <!-- Untuk sementara saya pakai TextView sebagai placeholder logo -->
-    <!-- LOGO BARU -->
-    <LinearLayout
-        android:id="@+id/layoutLogo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="270dp"
+        android:layout_height="152dp"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_suplaihub_white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.466" />
 
-        <!-- Teks -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="suplaihub"
-            android:textColor="@color/white"
-            android:textSize="32sp"
-            android:textStyle="bold" />
-
-        <!-- Icon Troli -->
-        <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="8dp"
-            android:src="@drawable/ic_cart"
-            app:tint="@color/white" />
-
-    </LinearLayout>
-
-    <!-- Tombol Masuk -->
-    <Button
+    <TextView
         android:id="@+id/btnMasuk"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="@color/white"
+        android:layout_height="51dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_auth_btn_white"
+        android:clickable="true"
+        android:elevation="1dp"
+        android:focusable="true"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.025"
         android:text="Masuk"
-        android:textColor="@color/black"
-        app:layout_constraintBottom_toTopOf="@+id/btnDaftar"
+        android:textColor="@color/suplaihub_text_dark"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@id/btnDaftar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Tombol Daftar (Outline) -->
-    <Button
+    <TextView
         android:id="@+id/btnDaftar"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="32dp"
-        android:backgroundTint="@color/maroon_dark"
+        android:layout_height="52dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/bg_auth_btn_outline_white"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.025"
         android:text="Daftar"
         android:textColor="@color/white"
-        app:strokeColor="@color/white"
-        app:strokeWidth="1dp"
+        android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

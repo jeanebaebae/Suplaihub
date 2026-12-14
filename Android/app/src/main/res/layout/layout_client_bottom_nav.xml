@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/clientBottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_nav_bar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="24dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="14dp">
+
+    <!-- Beranda -->
+    <FrameLayout
+        android:id="@+id/navHomeContainer"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true">
+
+        <FrameLayout
+            android:id="@+id/navHomePill"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivNavHome"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="Beranda"
+                android:src="@drawable/ic_nav_home"
+                app:tint="@color/client_text_muted" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Cari -->
+    <FrameLayout
+        android:id="@+id/navSearchContainer"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true">
+
+        <FrameLayout
+            android:id="@+id/navSearchPill"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivNavSearch"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="Cari"
+                android:src="@drawable/ic_nav_search"
+                app:tint="@color/client_text_muted" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Akun -->
+    <FrameLayout
+        android:id="@+id/navAccountContainer"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true">
+
+        <FrameLayout
+            android:id="@+id/navAccountPill"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivNavAccount"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="Akun"
+                android:src="@drawable/ic_nav_account"
+                app:tint="@color/client_text_muted" />
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

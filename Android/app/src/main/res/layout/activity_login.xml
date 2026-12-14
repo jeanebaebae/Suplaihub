@@ -1,122 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/maroon_bg"
-    android:padding="32dp"
+    android:background="@color/suplaihub_maroon_auth"
+    android:fillViewport="true"
+    android:overScrollMode="never"
     tools:context=".LoginActivity">
 
-    <!-- Bungkus semua konten di dalam LinearLayout vertikal -->
     <LinearLayout
-        android:id="@+id/layoutCenter"
+        android:id="@+id/contentContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:paddingStart="27dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="27dp"
+        android:paddingBottom="32dp">
 
-        <!-- Logo Kecil (Teks + Icon) -->
-        <LinearLayout
-            android:id="@+id/layoutLogoLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="32dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="270dp"
+            android:layout_height="152dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_suplaihub_white" />
 
-            <!-- Teks Suplaihub -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="suplaihub"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-            <!-- Icon Troli -->
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/ic_cart"
-                app:tint="@color/white" />
-
-        </LinearLayout>
-
-        <!-- Input Email -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilEmail"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <Space
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:padding="2dp"
-            app:boxCornerRadiusBottomEnd="8dp"
-            app:boxCornerRadiusBottomStart="8dp"
-            app:boxCornerRadiusTopEnd="8dp"
-            app:boxCornerRadiusTopStart="8dp"
-            app:boxStrokeWidth="0dp">
+            android:layout_height="76dp" />
 
-            <com.google.android.material.textfield.TextInputEditText
+        <!-- Email Input -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_auth_input"
+            android:elevation="2dp">
+
+            <EditText
+                android:id="@+id/etEmail"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawableStart="@android:drawable/ic_dialog_email"
-                android:drawablePadding="8dp"
+                android:layout_height="match_parent"
+                android:autofillHints="emailAddress"
+                android:background="@null"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical"
                 android:hint="Email"
-                android:inputType="textEmailAddress" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:imeOptions="actionNext"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="48dp"
+                android:paddingEnd="16dp"
+                android:singleLine="true"
+                android:textColor="@color/suplaihub_text_dark"
+                android:textColorHint="@color/suplaihub_hint"
+                android:textSize="15sp" />
 
-        <!-- Input Password -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPassword"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_auth_email" />
+        </FrameLayout>
+
+        <!-- Password Input -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@color/white"
-            android:padding="2dp"
-            app:boxCornerRadiusBottomEnd="8dp"
-            app:boxCornerRadiusBottomStart="8dp"
-            app:boxCornerRadiusTopEnd="8dp"
-            app:boxCornerRadiusTopStart="8dp"
-            app:boxStrokeWidth="0dp"
-            app:passwordToggleEnabled="true">
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_auth_input"
+            android:elevation="2dp">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <EditText
+                android:id="@+id/etPassword"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawableStart="@android:drawable/ic_lock_idle_lock"
-                android:drawablePadding="8dp"
+                android:layout_height="match_parent"
+                android:autofillHints="password"
+                android:background="@null"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical"
                 android:hint="Kata Sandi"
-                android:inputType="textPassword" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:imeOptions="actionDone"
+                android:includeFontPadding="false"
+                android:inputType="textPassword"
+                android:paddingStart="48dp"
+                android:paddingEnd="52dp"
+                android:singleLine="true"
+                android:textColor="@color/suplaihub_text_dark"
+                android:textColorHint="@color/suplaihub_hint"
+                android:textSize="15sp" />
 
-        <!-- Tombol Masuk -->
-        <Button
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_auth_lock" />
+
+            <ImageButton
+                android:id="@+id/btnTogglePassword"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="14dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tampilkan atau sembunyikan kata sandi"
+                android:scaleType="center"
+                android:src="@drawable/ic_auth_eye" />
+        </FrameLayout>
+
+        <!-- Submit Button -->
+        <TextView
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/white"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_auth_btn_white"
+            android:clickable="true"
+            android:elevation="4dp"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
             android:text="Masuk"
-            android:textColor="@color/black" />
-
-        <!-- Tombol Pindah ke Register (BARU) -->
-        <Button
-            android:id="@+id/btnKeRegister"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Belum punya akun? Daftar di sini"
-            android:textColor="@color/white" />
+            android:textColor="@color/suplaihub_maroon_text"
+            android:textSize="16sp" />
 
     </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
