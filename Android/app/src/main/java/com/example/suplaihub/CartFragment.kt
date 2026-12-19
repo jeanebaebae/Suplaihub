@@ -76,7 +76,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
                 }
 
                 v.findViewById<TextView>(R.id.tvSupplierName).text =
-                    (product?.suppliers?.companyName ?: "SUPPLIER").uppercase()
+                    (product?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "SUPPLIER").uppercase()
                 v.findViewById<TextView>(R.id.tvProductName).text = product?.name ?: "Produk"
                 v.findViewById<TextView>(R.id.tvPrice).text =
                     FormatUtils.formatRupiah(product?.price ?: 0.0)

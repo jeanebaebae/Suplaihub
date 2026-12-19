@@ -44,10 +44,21 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
 
         const updatedUser = await updateUserProfile(userId, userUpdatePayload);
 
-        // kalo user adalah supplier dan ada input profil perusahaan
+        // Jika role supplier, otomatis sinkronkan company_name dengan full_name (jika company_name tidak dikirim eksplisit)
         let updatedSupplier = null;
-        if (role === 'supplier' && (company_name || description)) {
-            updatedSupplier = await updateSupplierProfile(userId, { company_name, description });
+        if (role === 'supplier') {
+            const supplierUpdatePayload: { company_name?: string; description?: string } = {};
+            const resolvedCompanyName = company_name ?? full_name;
+            if (resolvedCompanyName !== undefined) {
+                supplierUpdatePayload.company_name = resolvedCompanyName;
+            }
+            if (description !== undefined) {
+                supplierUpdatePayload.description = description;
+            }
+
+            if (Object.keys(supplierUpdatePayload).length > 0) {
+                updatedSupplier = await updateSupplierProfile(userId, supplierUpdatePayload);
+            }
         }
 
         return res.status(200).json({

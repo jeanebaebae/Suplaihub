@@ -30,6 +30,7 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
         val supplierName = arguments?.getString(ARG_SUPPLIER_NAME)
 
         val tvSupplierDetailName = view.findViewById<TextView>(R.id.tvSupplierDetailName)
+        val tvSupplierDetailAddress = view.findViewById<TextView>(R.id.tvSupplierDetailAddress)
         if (!supplierName.isNullOrBlank()) {
             tvSupplierDetailName.text = supplierName
         }
@@ -105,11 +106,13 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
                 catalog.clear()
                 catalog.addAll(filtered)
                 adapter.notifyDataSetChanged()
-                if (supplierName.isNullOrBlank()) {
-                    filtered.firstOrNull()?.suppliers?.companyName?.let {
-                        tvSupplierDetailName.text = it
-                    }
+
+                val supplierUser = filtered.firstOrNull()?.suppliers?.users
+                if (!supplierUser?.fullName.isNullOrBlank()) {
+                    tvSupplierDetailName.text = supplierUser?.fullName
                 }
+                val address = supplierUser?.address?.trim()
+                tvSupplierDetailAddress.text = address?.takeIf { it.isNotEmpty() } ?: "Alamat belum diatur"
             }.onFailure { error ->
                 Toast.makeText(
                     requireContext(),

@@ -11,9 +11,14 @@ data class CategoryNameDto(
     val name: String
 )
 
+data class UserAddressDto(
+    @SerializedName("full_name")
+    val fullName: String? = null,
+    val address: String? = null
+)
+
 data class SupplierNameDto(
-    @SerializedName("company_name")
-    val companyName: String
+    val users: UserAddressDto? = null
 )
 
 data class ProductDto(

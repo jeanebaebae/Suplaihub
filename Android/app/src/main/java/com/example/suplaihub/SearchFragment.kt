@@ -113,11 +113,11 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 val item = filteredProducts[position]
                 val v = holder.itemView
                 val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
+                val supplierName = item.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
 
                 v.findViewById<ImageView>(R.id.ivProductImage)
                     .setImageResource(R.drawable.img_product_pp_search)
-                v.findViewById<TextView>(R.id.tvMinOrder).text =
-                    item.suppliers?.companyName ?: "Supplier"
+                v.findViewById<TextView>(R.id.tvMinOrder).text = supplierName
                 v.findViewById<TextView>(R.id.tvCategoryTag).apply {
                     text = (item.categories?.name ?: "UMUM").uppercase()
                     setTextColor(Color.parseColor("#750608"))
@@ -131,7 +131,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 v.setOnClickListener {
                     host?.openSupplierDetail(
                         supplierId = item.supplierId,
-                        supplierName = item.suppliers?.companyName
+                        supplierName = supplierName
                     )
                 }
                 v.findViewById<View>(R.id.btnAddInquiry).setOnClickListener { btn ->
@@ -266,7 +266,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 allProducts.filter { product ->
                     product.name.lowercase().contains(normalized) ||
                             (product.categories?.name?.lowercase()?.contains(normalized) == true) ||
-                            (product.suppliers?.companyName?.lowercase()?.contains(normalized) == true)
+                            (product.suppliers?.users?.fullName?.lowercase()?.contains(normalized) == true)
                 }
             }
 
@@ -275,7 +275,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             productAdapter.notifyDataSetChanged()
 
             val grouped = matches.groupBy { it.supplierId }.map { (supplierId, items) ->
-                val supplierName = items.firstOrNull()?.suppliers?.companyName ?: "Supplier"
+                val supplierName = items.firstOrNull()?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
                 val categories = items.mapNotNull { it.categories?.name }.distinct()
                     .joinToString(", ")
                     .ifBlank { "Berbagai kategori" }

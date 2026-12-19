@@ -18,29 +18,29 @@ export const findSupplierById = async (userId: string) => {
         .from('suppliers')
         .select('*')
         .eq('user_id', userId)
-        .maybeSingle()
-    
-    if(error) throw new Error(error.message);
+        .maybeSingle();
+
+    if (error) throw new Error(error.message);
     return data;
 };
 
 export const getAllCategories = async () => {
-  const { data, error } = await supabase
-      .from('categories')
-      .select('*');
+    const { data, error } = await supabase
+        .from('categories')
+        .select('*');
 
-  if (error) throw new Error(error.message);
-  return data;
+    if (error) throw new Error(error.message);
+    return data;
 };
 
 export const createProduct = async (productData: {
-  supplier_id: string;
-  category_id?: string;
-  name: string;
-  description?: string;
-  price: number;
-  stock: number;
-  unit?: string;
+    supplier_id: string;
+    category_id?: string;
+    name: string;
+    description?: string;
+    price: number;
+    stock: number;
+    unit?: string;
 }): Promise<ProductEntity> => {
     const { data, error } = await supabase
         .from('products')
@@ -55,19 +55,19 @@ export const createProduct = async (productData: {
 export const getAllProducts = async (): Promise<ProductEntity[]> => {
     const { data, error } = await supabase
         .from('products')
-        .select('*, categories(name), suppliers(company_name)')
+        .select('*, categories(name), suppliers(users(full_name, address))')
         .order('created_at', { ascending: false });
 
-        if(error) throw new Error(error.message);
-        return data as ProductEntity[];
-}
+    if (error) throw new Error(error.message);
+    return data as ProductEntity[];
+};
 
 export const getProductBySupplier = async (supplierId: string): Promise<ProductEntity[]> => {
     const { data, error } = await supabase
         .from('products')
         .select('*, categories(name)')
         .eq('supplier_id', supplierId)
-        .order('created_at', { ascending: false })
+        .order('created_at', { ascending: false });
 
     if (error) throw new Error(error.message);
     return data as ProductEntity[];
@@ -76,7 +76,7 @@ export const getProductBySupplier = async (supplierId: string): Promise<ProductE
 export const updateProduct = async (
     productId: string,
     supplierId: string,
-    updateData: Partial<ProductEntity>  
+    updateData: Partial<ProductEntity>
 ) => {
     const { data, error } = await supabase
         .from('products')
@@ -86,9 +86,9 @@ export const updateProduct = async (
         .select('*')
         .maybeSingle();
 
-    if(error) throw new Error(error.message);
-    return data;  
-}
+    if (error) throw new Error(error.message);
+    return data;
+};
 
 export const deleteProduct = async (
     productId: string,
@@ -100,6 +100,6 @@ export const deleteProduct = async (
         .eq('id', productId)
         .eq('supplier_id', supplierId);
 
-    if(error) throw new Error(error.message);
+    if (error) throw new Error(error.message);
     return true;
-}
+};

@@ -125,7 +125,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             result.onSuccess { response ->
                 val products = response.data.orEmpty()
                 val grouped = products.groupBy { it.supplierId }.map { (supplierId, items) ->
-                    val name = items.firstOrNull()?.suppliers?.companyName ?: "Supplier"
+                    val name = items.firstOrNull()?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
                     val categorySummary = items.mapNotNull { it.categories?.name }
                         .distinct()
                         .joinToString(", ")
