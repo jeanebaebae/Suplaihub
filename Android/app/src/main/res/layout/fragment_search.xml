@@ -1,355 +1,337 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/rootLayout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/client_bg_white"
-    tools:context=".SearchActivity">
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/rootLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/client_bg_white"
+        tools:context=".SearchFragment">
 
     <!-- Top Location + Cart Header -->
     <LinearLayout
-        android:id="@+id/topHeader"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:background="#D9F8F9FA"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageButton
-            android:id="@+id/btnEditAddress"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginEnd="6dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Ubah Alamat"
-            android:padding="7dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_client_pencil" />
+            android:id="@+id/topHeader"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:background="#D9F8F9FA"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
         <!-- Location Pill -->
         <LinearLayout
-            android:id="@+id/locationPill"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_pill_white"
-            android:elevation="2dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+                android:id="@+id/locationPill"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_pill_white"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
 
             <ImageView
-                android:layout_width="17dp"
-                android:layout_height="17dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_client_location_pin" />
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_client_location_pin" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:orientation="vertical">
-
-                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
-                    android:includeFontPadding="false"
-                    android:text="Pengiriman ke"
-                    android:textColor="#6B7280"
-                    android:textSize="9sp" />
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/poppins_bold"
-                    android:includeFontPadding="false"
-                    android:maxWidth="175dp"
-                    android:singleLine="true"
-                    android:text="Jl. Industri No. 42, Cikarang"
-                    android:textColor="@color/client_text_charcoal"
-                    android:textSize="10sp" />
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:includeFontPadding="false"
+                        android:text="Pengiriman ke"
+                        android:textColor="#6B7280"
+                        android:textSize="9sp" />
+
+                <TextView
+                        android:id="@+id/tvDeliveryAddress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_bold"
+                        android:includeFontPadding="false"
+                        android:maxWidth="200dp"
+                        android:singleLine="true"
+                        android:text="Alamat belum diatur"
+                        android:textColor="@color/client_text_charcoal"
+                        android:textSize="10sp" />
             </LinearLayout>
-
-            <ImageView
-                android:id="@+id/ivLocationChevron"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_marginStart="6dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_client_chevron_down" />
         </LinearLayout>
 
         <Space
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
         <!-- Cart Button -->
         <FrameLayout
-            android:id="@+id/btnCart"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true">
+                android:id="@+id/btnCart"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:contentDescription="Keranjang Belanja"
-                android:src="@drawable/ic_client_cart" />
+                    android:layout_width="22dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Keranjang Belanja"
+                    android:src="@drawable/ic_client_cart" />
 
             <View
-                android:layout_width="9dp"
-                android:layout_height="9dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="5dp"
-                android:layout_marginEnd="5dp"
-                android:background="@drawable/bg_circle_maroon_badge" />
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_circle_maroon_badge" />
         </FrameLayout>
     </LinearLayout>
 
     <!-- Search Bar -->
     <FrameLayout
-        android:id="@+id/searchBarContainer"
-        android:layout_width="0dp"
-        android:layout_height="52dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/bg_client_search_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/topHeader">
+            android:id="@+id/searchBarContainer"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_client_search_bar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topHeader">
 
         <ImageView
-            android:layout_width="17dp"
-            android:layout_height="17dp"
-            android:layout_gravity="start|center_vertical"
-            android:layout_marginStart="16dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_client_search" />
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_client_search" />
 
         <EditText
-            android:id="@+id/etSearch"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@null"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="center_vertical"
-            android:hint="Cari supplier, kategori, produk..."
-            android:imeOptions="actionSearch"
-            android:includeFontPadding="false"
-            android:inputType="text"
-            android:paddingStart="44dp"
-            android:paddingEnd="48dp"
-            android:singleLine="true"
-            android:textColor="@color/black"
-            android:textColorHint="@color/client_text_subtle"
-            android:textSize="13.5sp" />
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center_vertical"
+                android:hint="Cari supplier, kategori, produk..."
+                android:imeOptions="actionSearch"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingStart="44dp"
+                android:paddingEnd="48dp"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textColorHint="@color/client_text_subtle"
+                android:textSize="13.5sp" />
 
         <ImageButton
-            android:id="@+id/btnFilter"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_gravity="end|center_vertical"
-            android:layout_marginEnd="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Filter"
-            android:padding="9dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_client_filter" />
+                android:id="@+id/btnFilter"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Filter"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_client_filter" />
     </FrameLayout>
 
     <!-- Empty Prompt State (Figma 3:950) -->
     <TextView
-        android:id="@+id/tvEmptyPrompt"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="160dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="center"
-        android:text="Cari produk atau supplier..."
-        android:textColor="#9CA3AF"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchBarContainer" />
+            android:id="@+id/tvEmptyPrompt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="160dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="Cari produk atau supplier..."
+            android:textColor="#9CA3AF"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/searchBarContainer" />
 
     <!-- Results Container (Figma 3:1888 & 3:2698) -->
     <LinearLayout
-        android:id="@+id/resultsContainer"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchBarContainer">
+            android:id="@+id/resultsContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/searchBarContainer">
 
         <!-- Produk / Supplier Tabs -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
 
             <!-- Tab Produk -->
             <LinearLayout
-                android:id="@+id/tabProduk"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
-
-                <LinearLayout
+                    android:id="@+id/tabProduk"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="10dp">
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
 
-                    <ImageView
-                        android:id="@+id/ivTabProduk"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_cat_cube"
-                        app:tint="@color/suplaihub_maroon_text" />
-
-                    <TextView
-                        android:id="@+id/tvTabProduk"
+                <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:fontFamily="@font/poppins_bold"
-                        android:includeFontPadding="false"
-                        android:text="Produk"
-                        android:textColor="@color/suplaihub_maroon_text"
-                        android:textSize="13.5sp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="10dp">
+
+                    <ImageView
+                            android:id="@+id/ivTabProduk"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_cat_cube"
+                            app:tint="@color/suplaihub_maroon_text" />
+
+                    <TextView
+                            android:id="@+id/tvTabProduk"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="@font/poppins_bold"
+                            android:includeFontPadding="false"
+                            android:text="Produk"
+                            android:textColor="@color/suplaihub_maroon_text"
+                            android:textSize="13.5sp" />
                 </LinearLayout>
 
                 <View
-                    android:id="@+id/indicatorProduk"
-                    android:layout_width="match_parent"
-                    android:layout_height="2dp"
-                    android:background="@color/suplaihub_maroon_text" />
+                        android:id="@+id/indicatorProduk"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/suplaihub_maroon_text" />
             </LinearLayout>
 
             <!-- Tab Supplier -->
             <LinearLayout
-                android:id="@+id/tabSupplier"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
-
-                <LinearLayout
+                    android:id="@+id/tabSupplier"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="10dp">
+                    android:layout_marginStart="24dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
 
-                    <ImageView
-                        android:id="@+id/ivTabSupplier"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_tab_building"
-                        app:tint="@color/client_text_muted" />
-
-                    <TextView
-                        android:id="@+id/tvTabSupplier"
+                <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:fontFamily="@font/poppins_medium"
-                        android:includeFontPadding="false"
-                        android:text="Supplier"
-                        android:textColor="@color/client_text_muted"
-                        android:textSize="13.5sp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="10dp">
+
+                    <ImageView
+                            android:id="@+id/ivTabSupplier"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_tab_building"
+                            app:tint="@color/client_text_muted" />
+
+                    <TextView
+                            android:id="@+id/tvTabSupplier"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="@font/poppins_medium"
+                            android:includeFontPadding="false"
+                            android:text="Supplier"
+                            android:textColor="@color/client_text_muted"
+                            android:textSize="13.5sp" />
                 </LinearLayout>
 
                 <View
-                    android:id="@+id/indicatorSupplier"
-                    android:layout_width="match_parent"
-                    android:layout_height="2dp"
-                    android:background="@color/suplaihub_maroon_text"
-                    android:visibility="invisible" />
+                        android:id="@+id/indicatorSupplier"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/suplaihub_maroon_text"
+                        android:visibility="invisible" />
             </LinearLayout>
         </LinearLayout>
 
         <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/client_border_light" />
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/client_border_light" />
 
         <!-- Count Label -->
         <TextView
-            android:id="@+id/tvResultCount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/client_bg_surface"
-            android:fontFamily="@font/poppins_bold"
-            android:includeFontPadding="false"
-            android:letterSpacing="0.03"
-            android:paddingStart="20dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="10dp"
-            android:text="20 PRODUK DITEMUKAN"
-            android:textAllCaps="true"
-            android:textColor="@color/client_text_muted"
-            android:textSize="11.5sp" />
+                android:id="@+id/tvResultCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/client_bg_surface"
+                android:fontFamily="@font/poppins_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.03"
+                android:paddingStart="20dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="10dp"
+                android:text="20 PRODUK DITEMUKAN"
+                android:textAllCaps="true"
+                android:textColor="@color/client_text_muted"
+                android:textSize="11.5sp" />
 
         <!-- Produk Grid RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvProducts"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@color/client_bg_surface"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="20dp" />
+                android:id="@+id/rvProducts"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/client_bg_surface"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="20dp" />
 
         <!-- Supplier List RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvSuppliers"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@color/client_bg_surface"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="20dp"
-            android:visibility="gone" />
+                android:id="@+id/rvSuppliers"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/client_bg_surface"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="20dp"
+                android:visibility="gone" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

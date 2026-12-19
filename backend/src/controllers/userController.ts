@@ -6,12 +6,12 @@ import { logger } from "../utils/logger.js";
 export const getProfile = async (req: AuthenticatedRequest, res: Response) => {
     try {
         const userId = req.user?.userId;
-        if(!userId) {
+        if (!userId) {
             return res.status(401).json({ status: 'error', message: 'User tidak teridentifikasi' });
         }
 
         const user = await findUserById(userId);
-        if(!user) {
+        if (!user) {
             return res.status(404).json({ status: 'error', message: 'User tidak ditemukan' });
         }
 
@@ -33,16 +33,20 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
     try {
         const userId = req.user?.userId;
         const role = req.user?.role;
-        if(!userId) {
+        if (!userId) {
             return res.status(401).json({ status: 'error', message: 'User tidak teridentifikasi' });
         }
 
-        const { full_name, company_name, description } = req.body;
-        const updatedUser = await updateUserProfile(userId, { full_name });
+        const { full_name, address, company_name, description } = req.body;
+        const userUpdatePayload: { full_name?: string; address?: string | null } = {};
+        if (full_name !== undefined) userUpdatePayload.full_name = full_name;
+        if (address !== undefined) userUpdatePayload.address = address;
+
+        const updatedUser = await updateUserProfile(userId, userUpdatePayload);
 
         // kalo user adalah supplier dan ada input profil perusahaan
         let updatedSupplier = null;
-        if(role === 'supplier' && (company_name || description)) {
+        if (role === 'supplier' && (company_name || description)) {
             updatedSupplier = await updateSupplierProfile(userId, { company_name, description });
         }
 
@@ -52,7 +56,7 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
             data: {
                 user: updatedUser,
                 supplier: updatedSupplier,
-            }
+            },
         });
     } catch (error: any) {
         logger.error('Error updating user profile', {
@@ -61,10 +65,7 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
         });
         return res.status(500).json({
             status: 'error',
-            message: 'Data gagal diperbarui'
+            message: 'Data gagal diperbarui',
         });
     }
 };
-
-
-

@@ -13,7 +13,8 @@ class SessionManager(context: Context) {
         userId: String,
         email: String,
         fullName: String,
-        role: String
+        role: String,
+        address: String? = null
     ) {
         prefs.edit()
             .putString(KEY_TOKEN, token)
@@ -21,6 +22,17 @@ class SessionManager(context: Context) {
             .putString(KEY_EMAIL, email)
             .putString(KEY_FULL_NAME, fullName)
             .putString(KEY_ROLE, role.lowercase())
+            .apply {
+                if (address != null) {
+                    putString(KEY_ADDRESS, address)
+                }
+            }
+            .apply()
+    }
+
+    fun saveAddress(address: String?) {
+        prefs.edit()
+            .putString(KEY_ADDRESS, address)
             .apply()
     }
 
@@ -33,6 +45,8 @@ class SessionManager(context: Context) {
     fun getEmail(): String? = prefs.getString(KEY_EMAIL, null)
 
     fun getFullName(): String? = prefs.getString(KEY_FULL_NAME, null)
+
+    fun getAddress(): String? = prefs.getString(KEY_ADDRESS, null)
 
     fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
 
@@ -47,5 +61,6 @@ class SessionManager(context: Context) {
         private const val KEY_EMAIL = "user_email"
         private const val KEY_FULL_NAME = "user_full_name"
         private const val KEY_ROLE = "user_role"
+        private const val KEY_ADDRESS = "user_address"
     }
 }

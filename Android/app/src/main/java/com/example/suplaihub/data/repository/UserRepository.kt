@@ -15,6 +15,7 @@ class UserRepository(private val userApiService: UserApiService) {
 
     suspend fun updateProfile(
         fullName: String? = null,
+        address: String? = null,
         companyName: String? = null,
         description: String? = null
     ): Result<ApiResponse<UpdateProfileData>> {
@@ -22,6 +23,7 @@ class UserRepository(private val userApiService: UserApiService) {
             userApiService.updateProfile(
                 UpdateProfileRequest(
                     fullName = fullName?.trim()?.takeIf { it.isNotEmpty() },
+                    address = address?.trim()?.takeIf { it.isNotEmpty() },
                     companyName = companyName?.trim()?.takeIf { it.isNotEmpty() },
                     description = description?.trim()?.takeIf { it.isNotEmpty() }
                 )

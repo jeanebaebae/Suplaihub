@@ -23,9 +23,11 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.suplaihub.data.api.ApiClient
+import com.example.suplaihub.data.api.SessionManager
 import com.example.suplaihub.data.model.ProductDto
 import com.example.suplaihub.data.repository.CartRepository
 import com.example.suplaihub.data.repository.ProductRepository
+import com.example.suplaihub.data.repository.UserRepository
 import com.example.suplaihub.data.util.FormatUtils
 import kotlinx.coroutines.launch
 
@@ -44,6 +46,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
 
     private lateinit var productRepository: ProductRepository
     private lateinit var cartRepository: CartRepository
+    private lateinit var userRepository: UserRepository
+    private lateinit var sessionManager: SessionManager
 
     private var allProducts: List<ProductDto> = emptyList()
     private val filteredProducts = mutableListOf<ProductDto>()
@@ -56,9 +60,10 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
 
         productRepository = ProductRepository(ApiClient.getProductApiService(requireContext()))
         cartRepository = CartRepository(ApiClient.getCartApiService(requireContext()))
+        userRepository = UserRepository(ApiClient.getUserApiService(requireContext()))
+        sessionManager = SessionManager(requireContext())
 
-        val btnEditAddress = view.findViewById<View>(R.id.btnEditAddress)
-        val ivLocationChevron = view.findViewById<View>(R.id.ivLocationChevron)
+        val tvDeliveryAddress = view.findViewById<TextView>(R.id.tvDeliveryAddress)
         val etSearch = view.findViewById<EditText>(R.id.etSearch)
         val tvEmptyPrompt = view.findViewById<TextView>(R.id.tvEmptyPrompt)
         val resultsContainer = view.findViewById<View>(R.id.resultsContainer)
@@ -75,6 +80,22 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         val ivTabSupplier = view.findViewById<ImageView>(R.id.ivTabSupplier)
         val tvTabSupplier = view.findViewById<TextView>(R.id.tvTabSupplier)
         val indicatorSupplier = view.findViewById<View>(R.id.indicatorSupplier)
+
+        // Tampilkan alamat sementara dari SessionManager sambil mengambil data terbaru dari API
+        val cachedAddress = sessionManager.getAddress()
+        tvDeliveryAddress.text = cachedAddress?.takeIf { it.isNotBlank() } ?: "Alamat belum diatur"
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            userRepository.getProfile().onSuccess { response ->
+                val address = response.data?.address?.trim()
+                if (!address.isNullOrEmpty()) {
+                    tvDeliveryAddress.text = address
+                    sessionManager.saveAddress(address)
+                } else {
+                    tvDeliveryAddress.text = "Alamat belum diatur"
+                }
+            }
+        }
 
         view.findViewById<View>(R.id.btnCart).setOnClickListener {
             host?.openCart()
@@ -244,8 +265,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             } else {
                 allProducts.filter { product ->
                     product.name.lowercase().contains(normalized) ||
-                        (product.categories?.name?.lowercase()?.contains(normalized) == true) ||
-                        (product.suppliers?.companyName?.lowercase()?.contains(normalized) == true)
+                            (product.categories?.name?.lowercase()?.contains(normalized) == true) ||
+                            (product.suppliers?.companyName?.lowercase()?.contains(normalized) == true)
                 }
             }
 
@@ -274,12 +295,10 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         }
 
         fun updateSearchMode(query: String) {
-            val hasQuery = query.isNotBlank()
-            tvEmptyPrompt.visibility = if (hasQuery) View.GONE else View.VISIBLE
-            resultsContainer.visibility = if (hasQuery) View.VISIBLE else View.GONE
-            btnEditAddress.visibility = if (hasQuery) View.GONE else View.VISIBLE
-            ivLocationChevron.visibility = if (hasQuery) View.GONE else View.VISIBLE
-            if (hasQuery) {
+            val showResults = query.isNotBlank() || showingSupplierTab
+            tvEmptyPrompt.visibility = if (showResults) View.GONE else View.VISIBLE
+            resultsContainer.visibility = if (showResults) View.VISIBLE else View.GONE
+            if (showResults) {
                 applyFilter(query)
             }
         }

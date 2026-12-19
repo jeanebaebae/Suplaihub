@@ -8,6 +8,7 @@ data class ProfileDto(
     @SerializedName("full_name")
     val fullName: String,
     val phone: String? = null,
+    val address: String? = null,
     val role: String,
     @SerializedName("created_at")
     val createdAt: String? = null
@@ -16,6 +17,7 @@ data class ProfileDto(
 data class UpdateProfileRequest(
     @SerializedName("full_name")
     val fullName: String? = null,
+    val address: String? = null,
     @SerializedName("company_name")
     val companyName: String? = null,
     val description: String? = null

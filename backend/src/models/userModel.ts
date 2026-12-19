@@ -6,6 +6,8 @@ export interface UserEntity {
     email: string;
     password_hash: string;
     full_name: string;
+    phone?: string | null;
+    address?: string | null;
     role: UserRole;
     created_at?: string;
     updated_at?: string;
@@ -24,7 +26,7 @@ export const findUserByEmail = async (email: string): Promise<UserEntity | null>
         .from('users')
         .select('*')
         .eq('email', email)
-        .single()
+        .single();
 
     if (error || !data) return null;
     return data as UserEntity;
@@ -33,7 +35,7 @@ export const findUserByEmail = async (email: string): Promise<UserEntity | null>
 export const findUserById = async (userId: string): Promise<Omit<UserEntity, 'password_hash'> | null> => {
     const { data, error } = await supabase
         .from('users')
-        .select('id, email, full_name, phone, role, created_at')
+        .select('id, email, full_name, phone, address, role, created_at')
         .eq('id', userId)
         .single();
 
@@ -46,20 +48,22 @@ export const createUser = async (userData: {
     password_hash: string;
     full_name: string;
     role: UserRole;
+    address?: string | null;
 }): Promise<UserEntity> => {
     const { data, error } = await supabase
         .from('users')
         .insert({
-          email: userData.email,
-          password_hash: userData.password_hash,
-          full_name: userData.full_name,
-          role: userData.role  
+            email: userData.email,
+            password_hash: userData.password_hash,
+            full_name: userData.full_name,
+            role: userData.role,
+            address: userData.address ?? null,
         })
-        .select('id, email, full_name, role')
+        .select('id, email, full_name, address, role')
         .single();
-    
-    if(error || !data) {
-        throw new Error(error?.message || 'Gagal membuat akun')
+
+    if (error || !data) {
+        throw new Error(error?.message || 'Gagal membuat akun');
     }
 
     return data as UserEntity;
@@ -80,7 +84,7 @@ export const createSupplier = async (supplierData: {
         .select('*')
         .single();
 
-    if(error || !data) {    
+    if (error || !data) {
         throw new Error(error?.message || 'Gagal membuat profil supplier');
     }
     return data as SupplierEntity;
@@ -88,22 +92,30 @@ export const createSupplier = async (supplierData: {
 
 export const updateUserProfile = async (
     userId: string,
-    updateData: { full_name?: string }
+    updateData: { full_name?: string; address?: string | null }
 ) => {
+    const payload: { full_name?: string; address?: string | null } = {};
+    if (updateData.full_name !== undefined) {
+        payload.full_name = updateData.full_name;
+    }
+    if (updateData.address !== undefined) {
+        payload.address = updateData.address;
+    }
+
     const { data, error } = await supabase
         .from('users')
-        .update(updateData)
+        .update(payload)
         .eq('id', userId)
-        .select('id, email, full_name, role')
+        .select('id, email, full_name, phone, address, role, created_at')
         .single();
 
-    if(error) throw new Error(error.message);
+    if (error) throw new Error(error.message);
     return data;
 };
 
 export const updateSupplierProfile = async (
     userId: string,
-    updateData: { company_name?: string, description?: string }
+    updateData: { company_name?: string; description?: string }
 ) => {
     const { data, error } = await supabase
         .from('suppliers')
@@ -112,6 +124,6 @@ export const updateSupplierProfile = async (
         .select('*')
         .single();
 
-    if(error) throw new Error(error.message);
+    if (error) throw new Error(error.message);
     return data;
 };
