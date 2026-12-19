@@ -20,12 +20,18 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.ImageViewCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.suplaihub.data.api.ApiClient
+import com.example.suplaihub.data.api.SessionManager
+import com.example.suplaihub.data.repository.AuthRepository
+import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
     private var isPasswordVisible = false
     private var isConfirmPasswordVisible = false
     private var selectedRole: String = ROLE_CLIENT
+    private lateinit var authRepository: AuthRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +50,8 @@ class RegisterActivity : AppCompatActivity() {
             insets
         }
 
+        val etFullName = findViewById<EditText>(R.id.etFullName)
+        val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnTogglePassword = findViewById<ImageButton>(R.id.btnTogglePassword)
         val etConfirmPassword = findViewById<EditText>(R.id.etConfirmPassword)
@@ -57,8 +65,13 @@ class RegisterActivity : AppCompatActivity() {
         val ivSupplierIcon = findViewById<ImageView>(R.id.ivSupplierIcon)
         val tvSupplierLabel = findViewById<TextView>(R.id.tvSupplierLabel)
 
-        val btnRegister = findViewById<View>(R.id.btnRegister)
+        val btnRegister = findViewById<TextView>(R.id.btnRegister)
         val poppinsMedium = ResourcesCompat.getFont(this, R.font.poppins_medium)
+
+        authRepository = AuthRepository(
+            authApiService = ApiClient.getAuthApiService(this),
+            sessionManager = SessionManager(this)
+        )
 
         btnTogglePassword.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
@@ -116,22 +129,64 @@ class RegisterActivity : AppCompatActivity() {
         updateRoleTabs()
 
         btnRegister.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Pendaftaran Berhasil sebagai $selectedRole!",
-                Toast.LENGTH_SHORT
-            ).show()
-            val target = if (selectedRole == ROLE_SUPPLIER) {
-                SupplierDashboardActivity::class.java
-            } else {
-                MainActivity::class.java
+            val fullName = etFullName.text?.toString().orEmpty().trim()
+            val email = etEmail.text?.toString().orEmpty().trim().lowercase()
+            val password = etPassword.text?.toString().orEmpty()
+            val confirmPassword = etConfirmPassword.text?.toString().orEmpty()
+            val roleParam = selectedRole.lowercase()
+
+            if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+                Toast.makeText(this, "Semua kolom wajib diisi", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
-            val intent = Intent(this, target).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+            if (password != confirmPassword) {
+                Toast.makeText(this, "Konfirmasi kata sandi tidak cocok", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
-            startActivity(intent)
-            finish()
+
+            setLoading(btnRegister, true)
+            lifecycleScope.launch {
+                val result = authRepository.register(
+                    fullName = fullName,
+                    email = email,
+                    password = password,
+                    role = roleParam
+                )
+                setLoading(btnRegister, false)
+
+                result.onSuccess { response ->
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        response.message.ifBlank { "Registrasi berhasil" },
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    val role = response.data?.user?.role?.lowercase() ?: roleParam
+                    val target = if (role == "supplier") {
+                        SupplierDashboardActivity::class.java
+                    } else {
+                        MainActivity::class.java
+                    }
+                    val intent = Intent(this@RegisterActivity, target).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    startActivity(intent)
+                    finish()
+                }.onFailure { error ->
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        error.message ?: "Gagal melakukan registrasi",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
         }
+    }
+
+    private fun setLoading(button: TextView, isLoading: Boolean) {
+        button.isEnabled = !isLoading
+        button.alpha = if (isLoading) 0.7f else 1.0f
+        button.text = if (isLoading) "Memproses..." else "Daftar"
     }
 
     private fun applyPasswordVisibility(

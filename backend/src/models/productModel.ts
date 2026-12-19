@@ -41,14 +41,15 @@ export const createProduct = async (productData: {
   price: number;
   stock: number;
   unit?: string;
-}): Promise<ProductEntity[]> => {
+}): Promise<ProductEntity> => {
     const { data, error } = await supabase
         .from('products')
         .insert([productData])
         .select('*')
+        .single();
 
-    if(error) throw new Error(error.message);
-    return data as ProductEntity[];
+    if (error || !data) throw new Error(error?.message || 'Gagal menambah produk');
+    return data as ProductEntity;
 };
 
 export const getAllProducts = async (): Promise<ProductEntity[]> => {
@@ -81,7 +82,7 @@ export const updateProduct = async (
         .from('products')
         .update(updateData)
         .eq('id', productId)
-        // .eq('supplier_id', supplierId)
+        .eq('supplier_id', supplierId)
         .select('*')
         .maybeSingle();
 

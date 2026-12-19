@@ -20,7 +20,7 @@ router.use(authenticateToken, requireRole('supplier'));
 router.get('/my-products', getMyProduct);
 router.post('/', addProduct);
 
-router.put('/:id', authenticateToken,editProduct);
+router.put('/:id', editProduct);
 router.delete('/:id', removeProduct);
 
 export default router;

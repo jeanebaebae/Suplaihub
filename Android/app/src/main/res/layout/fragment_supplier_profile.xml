@@ -81,6 +81,7 @@
                         android:padding="4dp">
 
                         <TextView
+                            android:id="@+id/tvAvatarInitials"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_circle_maroon"
@@ -93,6 +94,7 @@
                     </FrameLayout>
 
                     <TextView
+                        android:id="@+id/tvProfileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -121,12 +123,13 @@
                             android:src="@drawable/ic_profile_calendar" />
 
                         <TextView
+                            android:id="@+id/tvCreatedAt"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
                             android:fontFamily="@font/poppins_semibold"
                             android:includeFontPadding="false"
-                            android:text="Akun dibuat: 15 Maret 2023"
+                            android:text="Akun dibuat: -"
                             android:textColor="@color/client_text_profile_muted"
                             android:textSize="10.5sp" />
                     </LinearLayout>
@@ -191,6 +194,7 @@
                                 android:textSize="10sp" />
 
                             <TextView
+                                android:id="@+id/tvAccountType"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -242,6 +246,7 @@
                                 android:textSize="10sp" />
 
                             <TextView
+                                android:id="@+id/tvProfileEmail"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"

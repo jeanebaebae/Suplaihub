@@ -29,7 +29,10 @@ export const register = async (req: Request, res: Response) => {
         
         const existingUser = await findUserByEmail(email);
         if(existingUser) {
-            return res.status(400).json({message: 'Email sudah terdaftar'})
+            return res.status(400).json({
+                status: 'error',
+                message: 'Email sudah terdaftar'
+            });
         }
 
         const hashedPassword = await hashPassword(password);
@@ -72,8 +75,7 @@ export const register = async (req: Request, res: Response) => {
 
         return res.status(500).json({
             status: 'error',
-            message: 'Terjadi kesalahan pada server',
-            error: error.message
+            message: 'Terjadi kesalahan pada server'
         });
     }
 };
@@ -93,7 +95,7 @@ export const login = async (req: Request, res: Response) => {
         if(!user) {
             return res.status(401).json({
                 status: 'error',
-                message: 'Email dan password wajib diisi'
+                message: 'Email atau password salah'
             });
         }
 
@@ -124,10 +126,14 @@ export const login = async (req: Request, res: Response) => {
             },
         });
     } catch (error: any) {
+        logger.error('Error during user login', {
+            error: error.message,
+            stack: error.stack,
+        });
+
         return res.status(500).json({
             status: 'error',
-            message: 'Gagal melakukan login',
-            error: error.message
-        })
+            message: 'Gagal melakukan login'
+        });
     }
 };

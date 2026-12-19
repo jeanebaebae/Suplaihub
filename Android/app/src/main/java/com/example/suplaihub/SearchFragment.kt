@@ -18,46 +18,49 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.suplaihub.data.api.ApiClient
+import com.example.suplaihub.data.model.ProductDto
+import com.example.suplaihub.data.repository.CartRepository
+import com.example.suplaihub.data.repository.ProductRepository
+import com.example.suplaihub.data.util.FormatUtils
+import kotlinx.coroutines.launch
 
 class SearchFragment : Fragment(R.layout.fragment_search) {
 
     private var showingSupplierTab = false
 
-    private data class SearchProductUi(
-        val categoryTag: String,
-        val tagColorHex: String,
-        val name: String,
-        val price: String,
-        val unit: String,
-        val minOrder: String,
-        val stock: String,
-        val imageRes: Int
-    )
-
     private data class SearchSupplierUi(
+        val supplierId: String,
         val name: String,
-        val category: String,
-        val location: String,
-        val moq: String,
-        val startPrice: String,
-        val badgeText: String,
-        val badgeColorHex: String,
-        val iconRes: Int,
-        val iconColorHex: String,
+        val categorySummary: String,
+        val productCount: Int,
+        val minPrice: Double,
         var isFavorite: Boolean = false
     )
+
+    private lateinit var productRepository: ProductRepository
+    private lateinit var cartRepository: CartRepository
+
+    private var allProducts: List<ProductDto> = emptyList()
+    private val filteredProducts = mutableListOf<ProductDto>()
+    private val filteredSuppliers = mutableListOf<SearchSupplierUi>()
+    private var isLoading = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val host = activity as? MainActivity
 
+        productRepository = ProductRepository(ApiClient.getProductApiService(requireContext()))
+        cartRepository = CartRepository(ApiClient.getCartApiService(requireContext()))
+
         val btnEditAddress = view.findViewById<View>(R.id.btnEditAddress)
         val ivLocationChevron = view.findViewById<View>(R.id.ivLocationChevron)
         val etSearch = view.findViewById<EditText>(R.id.etSearch)
-        val tvEmptyPrompt = view.findViewById<View>(R.id.tvEmptyPrompt)
+        val tvEmptyPrompt = view.findViewById<TextView>(R.id.tvEmptyPrompt)
         val resultsContainer = view.findViewById<View>(R.id.resultsContainer)
         val tvResultCount = view.findViewById<TextView>(R.id.tvResultCount)
         val rvProducts = view.findViewById<RecyclerView>(R.id.rvProducts)
@@ -77,98 +80,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             host?.openCart()
         }
 
-        val products = listOf(
-            SearchProductUi(
-                categoryTag = "PP GRADE A",
-                tagColorHex = "#750608",
-                name = "Biji Plastik PP\nHomopolymer",
-                price = "Rp 18.500",
-                unit = "/kg",
-                minOrder = "Min. 25 kg",
-                stock = "Stok 12 Ton",
-                imageRes = R.drawable.img_product_pp_search
-            ),
-            SearchProductUi(
-                categoryTag = "HDPE VIRGIN",
-                tagColorHex = "#750608",
-                name = "Resin HDPE Blow\nGrade",
-                price = "Rp 21.000",
-                unit = "/kg",
-                minOrder = "Min. 50 kg",
-                stock = "Stok 8 Ton",
-                imageRes = R.drawable.img_product_hdpe_search
-            ),
-            SearchProductUi(
-                categoryTag = "ADDITIVE & COLOR",
-                tagColorHex = "#B45309",
-                name = "Masterbatch Warna\nPutih (TiO2)",
-                price = "Rp 32.000",
-                unit = "/kg",
-                minOrder = "Min. 10 kg",
-                stock = "Stok 5 Ton",
-                imageRes = R.drawable.img_product_masterbatch_search
-            ),
-            SearchProductUi(
-                categoryTag = "ECO RECYCLED",
-                tagColorHex = "#059669",
-                name = "Biji Plastik Daur Ulang\nPET Flakes",
-                price = "Rp 14.500",
-                unit = "/kg",
-                minOrder = "Min. 100 kg",
-                stock = "Stok 25 Ton",
-                imageRes = R.drawable.img_product_pet_search
-            )
-        )
-
-        val suppliers = listOf(
-            SearchSupplierUi(
-                name = "CV Plastindo Jaya Utama",
-                category = "Bahan Baku Plastik, Polietilena & PET",
-                location = "Bekasi, Jawa Barat",
-                moq = "100 kg",
-                startPrice = "Rp 18.500",
-                badgeText = "PABRIK",
-                badgeColorHex = "#750608",
-                iconRes = R.drawable.ic_tab_building,
-                iconColorHex = "#750608"
-            ),
-            SearchSupplierUi(
-                name = "PT Polimer Nusantara Sejahtera",
-                category = "Biji Plastik HDPE, LDPE & PP Virgin",
-                location = "Cikarang, Bekasi",
-                moq = "250 kg",
-                startPrice = "Rp 21.000",
-                badgeText = "DISTRIBUTOR",
-                badgeColorHex = "#2563EB",
-                iconRes = R.drawable.ic_cat_cube,
-                iconColorHex = "#750608"
-            ),
-            SearchSupplierUi(
-                name = "CV Surya Plastik Mandiri",
-                category = "Plastik Daur Ulang, Flakes & Pellet",
-                location = "Tangerang, Banten",
-                moq = "50 kg",
-                startPrice = "Rp 12.000",
-                badgeText = "RECYCLE",
-                badgeColorHex = "#059669",
-                iconRes = R.drawable.ic_supplier_recycle,
-                iconColorHex = "#750608"
-            ),
-            SearchSupplierUi(
-                name = "PT Indo Makmur Polimer",
-                category = "Resin PVC & Masterbatch Warna",
-                location = "Bekasi Barat",
-                moq = "500 kg",
-                startPrice = "Rp 23.500",
-                badgeText = "PABRIK",
-                badgeColorHex = "#750608",
-                iconRes = R.drawable.ic_supplier_warehouse,
-                iconColorHex = "#750608"
-            )
-        )
-
         rvProducts.layoutManager = GridLayoutManager(requireContext(), 2)
-        rvProducts.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        val productAdapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
                 val itemView = LayoutInflater.from(parent.context)
                     .inflate(R.layout.item_search_product_card, parent, false)
@@ -176,36 +89,58 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             }
 
             override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-                val item = products[position]
+                val item = filteredProducts[position]
                 val v = holder.itemView
-                v.findViewById<ImageView>(R.id.ivProductImage).setImageResource(item.imageRes)
-                v.findViewById<TextView>(R.id.tvMinOrder).text = item.minOrder
+                val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
+
+                v.findViewById<ImageView>(R.id.ivProductImage)
+                    .setImageResource(R.drawable.img_product_pp_search)
+                v.findViewById<TextView>(R.id.tvMinOrder).text =
+                    item.suppliers?.companyName ?: "Supplier"
                 v.findViewById<TextView>(R.id.tvCategoryTag).apply {
-                    text = item.categoryTag
-                    setTextColor(Color.parseColor(item.tagColorHex))
+                    text = (item.categories?.name ?: "UMUM").uppercase()
+                    setTextColor(Color.parseColor("#750608"))
                 }
                 v.findViewById<TextView>(R.id.tvProductName).text = item.name
-                v.findViewById<TextView>(R.id.tvPrice).text = item.price
-                v.findViewById<TextView>(R.id.tvUnit).text = item.unit
-                v.findViewById<TextView>(R.id.tvStock).text = item.stock
+                v.findViewById<TextView>(R.id.tvPrice).text = FormatUtils.formatRupiah(item.price)
+                v.findViewById<TextView>(R.id.tvUnit).text = "/$unit"
+                v.findViewById<TextView>(R.id.tvStock).text =
+                    "Stok ${FormatUtils.formatNumber(item.stock)} $unit"
 
                 v.setOnClickListener {
-                    host?.openSupplierDetail()
+                    host?.openSupplierDetail(
+                        supplierId = item.supplierId,
+                        supplierName = item.suppliers?.companyName
+                    )
                 }
-                v.findViewById<View>(R.id.btnAddInquiry).setOnClickListener {
-                    Toast.makeText(
-                        requireContext(),
-                        "${item.name.replace("\n", " ")} ditambahkan ke keranjang",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                v.findViewById<View>(R.id.btnAddInquiry).setOnClickListener { btn ->
+                    btn.isEnabled = false
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        val result = cartRepository.addToCart(productId = item.id, quantity = 1)
+                        btn.isEnabled = true
+                        result.onSuccess { response ->
+                            Toast.makeText(
+                                requireContext(),
+                                response.message.ifBlank { "${item.name} ditambahkan ke keranjang" },
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }.onFailure { error ->
+                            Toast.makeText(
+                                requireContext(),
+                                error.message ?: "Gagal menambahkan ke keranjang",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
                 }
             }
 
-            override fun getItemCount(): Int = products.size
+            override fun getItemCount(): Int = filteredProducts.size
         }
+        rvProducts.adapter = productAdapter
 
         rvSuppliers.layoutManager = LinearLayoutManager(requireContext())
-        rvSuppliers.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        val supplierAdapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
                 val itemView = LayoutInflater.from(parent.context)
                     .inflate(R.layout.item_search_supplier_card, parent, false)
@@ -213,23 +148,25 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             }
 
             override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-                val item = suppliers[position]
+                val item = filteredSuppliers[position]
                 val v = holder.itemView
                 val ivIcon = v.findViewById<ImageView>(R.id.ivSupplierIcon)
-                ivIcon.setImageResource(item.iconRes)
+                ivIcon.setImageResource(R.drawable.ic_tab_building)
                 ImageViewCompat.setImageTintList(
                     ivIcon,
-                    ColorStateList.valueOf(Color.parseColor(item.iconColorHex))
+                    ColorStateList.valueOf(Color.parseColor("#750608"))
                 )
                 v.findViewById<TextView>(R.id.tvBadgeRibbon).apply {
-                    text = item.badgeText
-                    setBackgroundColor(Color.parseColor(item.badgeColorHex))
+                    text = "SUPPLIER"
+                    setBackgroundColor(Color.parseColor("#750608"))
                 }
                 v.findViewById<TextView>(R.id.tvSupplierName).text = item.name
-                v.findViewById<TextView>(R.id.tvSupplierCategory).text = item.category
-                v.findViewById<TextView>(R.id.tvSupplierLocation).text = item.location
-                v.findViewById<TextView>(R.id.tvSupplierMoq).text = item.moq
-                v.findViewById<TextView>(R.id.tvSupplierPrice).text = item.startPrice
+                v.findViewById<TextView>(R.id.tvSupplierCategory).text = item.categorySummary
+                v.findViewById<TextView>(R.id.tvSupplierLocation).text =
+                    "${item.productCount} produk tersedia"
+                v.findViewById<TextView>(R.id.tvSupplierMoq).text = "-"
+                v.findViewById<TextView>(R.id.tvSupplierPrice).text =
+                    FormatUtils.formatRupiah(item.minPrice)
 
                 val btnFav = v.findViewById<ImageButton>(R.id.btnFavorite)
                 btnFav.setImageResource(
@@ -243,12 +180,16 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 }
 
                 v.setOnClickListener {
-                    host?.openSupplierDetail()
+                    host?.openSupplierDetail(
+                        supplierId = item.supplierId,
+                        supplierName = item.name
+                    )
                 }
             }
 
-            override fun getItemCount(): Int = suppliers.size
+            override fun getItemCount(): Int = filteredSuppliers.size
         }
+        rvSuppliers.adapter = supplierAdapter
 
         val activeColor = ContextCompat.getColor(requireContext(), R.color.suplaihub_maroon_text)
         val mutedColor = ContextCompat.getColor(requireContext(), R.color.client_text_muted)
@@ -267,7 +208,11 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 tvTabSupplier.typeface = poppinsMedium
                 indicatorSupplier.visibility = View.INVISIBLE
 
-                tvResultCount.text = "20 PRODUK DITEMUKAN"
+                tvResultCount.text = if (isLoading) {
+                    "MEMUAT PRODUK..."
+                } else {
+                    "${filteredProducts.size} PRODUK DITEMUKAN"
+                }
                 rvProducts.visibility = View.VISIBLE
                 rvSuppliers.visibility = View.GONE
             } else {
@@ -281,10 +226,51 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 tvTabProduk.typeface = poppinsMedium
                 indicatorProduk.visibility = View.INVISIBLE
 
-                tvResultCount.text = "128 SUPPLIER DITEMUKAN"
+                tvResultCount.text = if (isLoading) {
+                    "MEMUAT SUPPLIER..."
+                } else {
+                    "${filteredSuppliers.size} SUPPLIER DITEMUKAN"
+                }
                 rvProducts.visibility = View.GONE
                 rvSuppliers.visibility = View.VISIBLE
             }
+        }
+
+        // Filter dilakukan di client karena backend belum menyediakan query search/endpoint suppliers
+        fun applyFilter(query: String) {
+            val normalized = query.trim().lowercase()
+            val matches = if (normalized.isEmpty()) {
+                allProducts
+            } else {
+                allProducts.filter { product ->
+                    product.name.lowercase().contains(normalized) ||
+                        (product.categories?.name?.lowercase()?.contains(normalized) == true) ||
+                        (product.suppliers?.companyName?.lowercase()?.contains(normalized) == true)
+                }
+            }
+
+            filteredProducts.clear()
+            filteredProducts.addAll(matches)
+            productAdapter.notifyDataSetChanged()
+
+            val grouped = matches.groupBy { it.supplierId }.map { (supplierId, items) ->
+                val supplierName = items.firstOrNull()?.suppliers?.companyName ?: "Supplier"
+                val categories = items.mapNotNull { it.categories?.name }.distinct()
+                    .joinToString(", ")
+                    .ifBlank { "Berbagai kategori" }
+                val minPrice = items.minOfOrNull { it.price } ?: 0.0
+                SearchSupplierUi(
+                    supplierId = supplierId,
+                    name = supplierName,
+                    categorySummary = categories,
+                    productCount = items.size,
+                    minPrice = minPrice
+                )
+            }
+            filteredSuppliers.clear()
+            filteredSuppliers.addAll(grouped)
+            supplierAdapter.notifyDataSetChanged()
+            updateTabs()
         }
 
         fun updateSearchMode(query: String) {
@@ -294,7 +280,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             btnEditAddress.visibility = if (hasQuery) View.GONE else View.VISIBLE
             ivLocationChevron.visibility = if (hasQuery) View.GONE else View.VISIBLE
             if (hasQuery) {
-                updateTabs()
+                applyFilter(query)
             }
         }
 
@@ -318,10 +304,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
 
         etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                if (etSearch.text.isNullOrBlank()) {
-                    etSearch.setText("Bahan Baku Plastik")
-                    etSearch.setSelection(etSearch.text.length)
-                }
+                updateSearchMode(etSearch.text?.toString().orEmpty())
                 true
             } else {
                 false
@@ -335,6 +318,24 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             etSearch.setSelection(initialQuery.length)
         }
         updateSearchMode(initialQuery)
+
+        isLoading = true
+        updateTabs()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = productRepository.getProducts()
+            isLoading = false
+            result.onSuccess { response ->
+                allProducts = response.data.orEmpty()
+                applyFilter(etSearch.text?.toString().orEmpty())
+            }.onFailure { error ->
+                Toast.makeText(
+                    requireContext(),
+                    error.message ?: "Gagal memuat produk",
+                    Toast.LENGTH_LONG
+                ).show()
+                updateTabs()
+            }
+        }
     }
 
     companion object {

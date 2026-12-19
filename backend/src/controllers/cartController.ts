@@ -8,6 +8,7 @@ import {
     removeCartItem,
     clearCart,
  } from "../models/cartModel.js";
+import { logger } from "../utils/logger.js";
 
  export const getCart = async (req: AuthenticatedRequest, res: Response) => {
     try {
@@ -18,11 +19,12 @@ import {
 
         const cartData = await getCartByUser(userId);
         return res.status(200).json({ 
-            status: 'success', data: cartData
+            status: 'success', message: 'Keranjang berhasil diambil.', data: cartData
         });
     } catch (error: any) {
+        logger.error('Error fetching cart', { error: error.message, stack: error.stack });
         return res.status(500).json({ 
-            status: 'error', message: 'Gagal mengambil keranjang.', error: error.message 
+            status: 'error', message: 'Gagal mengambil keranjang.' 
         });
     }
  };
@@ -46,8 +48,9 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response) => {
             status: 'success', message: 'Produk berhasil ditambahkan ke keranjang.', data: item 
         });
     } catch (error: any) {
+        logger.error('Error adding item to cart', { error: error.message, stack: error.stack });
         return res.status(500).json({ 
-            status: 'error', message: 'Gagal menambah item ke keranjang.', error: error.message 
+            status: 'error', message: 'Gagal menambah item ke keranjang.' 
         });
     }
 }; 
@@ -78,8 +81,9 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response) => {
         });
         
     } catch (error: any) {
+        logger.error('Error updating cart item quantity', { error: error.message, stack: error.stack });
         return res.status(500).json({ 
-            status: 'error', message: 'Gagal memperbarui keranjang.', error: error.message 
+            status: 'error', message: 'Gagal memperbarui keranjang.' 
         });
     }
  };
@@ -104,8 +108,9 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response) => {
             status: 'success', message: 'Item berhasil dihapus dari keranjang.' 
         });
     } catch (error: any) {
+        logger.error('Error removing cart item', { error: error.message, stack: error.stack });
         return res.status(500).json({ 
-            status: 'error', message: 'Gagal menghapus item.', error: error.message 
+            status: 'error', message: 'Gagal menghapus item.' 
         });
     }
 };
@@ -130,6 +135,7 @@ export const checkout = async (req: AuthenticatedRequest, res: Response) => {
         message: 'Checkout berhasil! Pesanan Anda telah disimulasikan.',
         });
     } catch (error: any) {
-        return res.status(500).json({ status: 'error', message: 'Gagal melakukan checkout.', error: error.message });
+        logger.error('Error during checkout', { error: error.message, stack: error.stack });
+        return res.status(500).json({ status: 'error', message: 'Gagal melakukan checkout.' });
     }
 };

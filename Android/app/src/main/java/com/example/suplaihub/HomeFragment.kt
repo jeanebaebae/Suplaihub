@@ -2,7 +2,12 @@ package com.example.suplaihub
 
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.suplaihub.data.api.ApiClient
+import com.example.suplaihub.data.repository.ProductRepository
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -22,8 +27,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             host.openSearch("Bahan Baku Plastik", openSupplierTab = true)
         }
 
-        view.findViewById<View>(R.id.tvAllCategories).setOnClickListener {
+        val tvAllCategories = view.findViewById<TextView>(R.id.tvAllCategories)
+        tvAllCategories.setOnClickListener {
             host.openSearch()
+        }
+
+        val productRepository = ProductRepository(ApiClient.getProductApiService(requireContext()))
+        viewLifecycleOwner.lifecycleScope.launch {
+            productRepository.getCategories().onSuccess { response ->
+                val count = response.data?.size ?: 0
+                if (count > 0) {
+                    tvAllCategories.text = "Semua ($count)"
+                }
+            }
         }
 
         view.findViewById<View>(R.id.btnSeeAllSuppliers).setOnClickListener {

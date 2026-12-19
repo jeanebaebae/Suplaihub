@@ -12,7 +12,7 @@ export const authenticateToken = (req: AuthenticatedRequest, res: Response, next
     const token = authHeader?.split(' ')[1];
 
     if (!token) {
-        return res.status(401).json({message: 'Token tidak ditemukan'});
+        return res.status(401).json({ status: 'error', message: 'Token tidak ditemukan' });
     }
 
     try {
@@ -20,14 +20,14 @@ export const authenticateToken = (req: AuthenticatedRequest, res: Response, next
         req.user = decoded;
         next();
     } catch (error) {
-        return res.status(403).json({message: 'Token tidak valid'});
+        return res.status(403).json({ status: 'error', message: 'Token tidak valid' });
     }
 };
 
 export const requireRole = (role: UserRole) => {
     return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
         if(!req.user || req.user.role !== role) {
-            return res.status(403).json({message: 'Akses ditolak'});
+            return res.status(403).json({ status: 'error', message: 'Akses ditolak' });
         }
         next();
     }

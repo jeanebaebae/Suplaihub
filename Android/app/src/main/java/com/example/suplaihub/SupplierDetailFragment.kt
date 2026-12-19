@@ -9,65 +9,41 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.suplaihub.data.api.ApiClient
+import com.example.suplaihub.data.model.ProductDto
+import com.example.suplaihub.data.repository.CartRepository
+import com.example.suplaihub.data.repository.ProductRepository
+import com.example.suplaihub.data.util.FormatUtils
+import kotlinx.coroutines.launch
 
 class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
 
-    private data class SupplierProductUi(
-        val tag: String,
-        val tagColorHex: String,
-        val name: String,
-        val price: String,
-        val stock: String,
-        val imageRes: Int
-    )
+    private val catalog = mutableListOf<ProductDto>()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val supplierId = arguments?.getString(ARG_SUPPLIER_ID)
+        val supplierName = arguments?.getString(ARG_SUPPLIER_NAME)
+
+        val tvSupplierDetailName = view.findViewById<TextView>(R.id.tvSupplierDetailName)
+        if (!supplierName.isNullOrBlank()) {
+            tvSupplierDetailName.text = supplierName
+        }
 
         view.findViewById<View>(R.id.btnBack).setOnClickListener {
             parentFragmentManager.popBackStack()
         }
 
-        val catalog = listOf(
-            SupplierProductUi(
-                tag = "PP GRADE A",
-                tagColorHex = "#750608",
-                name = "Biji Plastik PP\nHomopolymer",
-                price = "Rp 18.500",
-                stock = "Stok 12 Ton",
-                imageRes = R.drawable.img_product_pp_detail
-            ),
-            SupplierProductUi(
-                tag = "HDPE VIRGIN",
-                tagColorHex = "#750608",
-                name = "Resin HDPE Blow Grade",
-                price = "Rp 21.000",
-                stock = "Stok 8 Ton",
-                imageRes = R.drawable.img_product_hdpe_detail
-            ),
-            SupplierProductUi(
-                tag = "ADDITIVE & COLOR",
-                tagColorHex = "#750608",
-                name = "Masterbatch Warna Putih\n(TiO2)",
-                price = "Rp 32.000",
-                stock = "Stok 5 Ton",
-                imageRes = R.drawable.img_product_masterbatch_detail
-            ),
-            SupplierProductUi(
-                tag = "ECO RECYCLED",
-                tagColorHex = "#059669",
-                name = "Biji Plastik Daur Ulang\nPET Flakes",
-                price = "Rp 14.500",
-                stock = "Stok 25 Ton",
-                imageRes = R.drawable.img_product_pet_detail
-            )
-        )
+        val productRepository = ProductRepository(ApiClient.getProductApiService(requireContext()))
+        val cartRepository = CartRepository(ApiClient.getCartApiService(requireContext()))
 
         val rv = view.findViewById<RecyclerView>(R.id.rvSupplierProducts)
         rv.layoutManager = GridLayoutManager(requireContext(), 2)
-        rv.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        val adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
                 val itemView = LayoutInflater.from(parent.context)
                     .inflate(R.layout.item_supplier_product_card, parent, false)
@@ -77,25 +53,84 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
             override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
                 val item = catalog[position]
                 val v = holder.itemView
-                v.findViewById<ImageView>(R.id.ivProductImage).setImageResource(item.imageRes)
+                val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
+
+                v.findViewById<ImageView>(R.id.ivProductImage)
+                    .setImageResource(R.drawable.img_product_pp_detail)
                 v.findViewById<TextView>(R.id.tvCategoryTag).apply {
-                    text = item.tag
-                    setTextColor(Color.parseColor(item.tagColorHex))
+                    text = (item.categories?.name ?: "UMUM").uppercase()
+                    setTextColor(Color.parseColor("#750608"))
                 }
                 v.findViewById<TextView>(R.id.tvProductName).text = item.name
-                v.findViewById<TextView>(R.id.tvPrice).text = item.price
-                v.findViewById<TextView>(R.id.tvStock).text = item.stock
+                v.findViewById<TextView>(R.id.tvPrice).text = FormatUtils.formatRupiah(item.price)
+                v.findViewById<TextView>(R.id.tvStock).text =
+                    "Stok ${FormatUtils.formatNumber(item.stock)} $unit"
 
-                v.findViewById<View>(R.id.btnAddInquiry).setOnClickListener {
-                    Toast.makeText(
-                        requireContext(),
-                        "${item.name.replace("\n", " ")} ditambahkan ke keranjang",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                v.findViewById<View>(R.id.btnAddInquiry).setOnClickListener { btn ->
+                    btn.isEnabled = false
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        val result = cartRepository.addToCart(productId = item.id, quantity = 1)
+                        btn.isEnabled = true
+                        result.onSuccess { response ->
+                            Toast.makeText(
+                                requireContext(),
+                                response.message.ifBlank { "${item.name} ditambahkan ke keranjang" },
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }.onFailure { error ->
+                            Toast.makeText(
+                                requireContext(),
+                                error.message ?: "Gagal menambahkan ke keranjang",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
                 }
             }
 
             override fun getItemCount(): Int = catalog.size
+        }
+        rv.adapter = adapter
+
+        // Filter produk per supplier di client karena backend belum punya GET /api/suppliers/:id
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = productRepository.getProducts()
+            result.onSuccess { response ->
+                val all = response.data.orEmpty()
+                val filtered = if (!supplierId.isNullOrBlank()) {
+                    all.filter { it.supplierId == supplierId }
+                } else {
+                    all
+                }
+                catalog.clear()
+                catalog.addAll(filtered)
+                adapter.notifyDataSetChanged()
+                if (supplierName.isNullOrBlank()) {
+                    filtered.firstOrNull()?.suppliers?.companyName?.let {
+                        tvSupplierDetailName.text = it
+                    }
+                }
+            }.onFailure { error ->
+                Toast.makeText(
+                    requireContext(),
+                    error.message ?: "Gagal memuat produk supplier",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    companion object {
+        private const val ARG_SUPPLIER_ID = "arg_supplier_id"
+        private const val ARG_SUPPLIER_NAME = "arg_supplier_name"
+
+        fun newInstance(supplierId: String?, supplierName: String?): SupplierDetailFragment {
+            return SupplierDetailFragment().apply {
+                arguments = Bundle().apply {
+                    putString(ARG_SUPPLIER_ID, supplierId)
+                    putString(ARG_SUPPLIER_NAME, supplierName)
+                }
+            }
         }
     }
 }

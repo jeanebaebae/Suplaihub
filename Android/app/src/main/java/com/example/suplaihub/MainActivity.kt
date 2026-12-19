@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
         ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.SEARCH)
     }
 
-    fun openSupplierDetail() {
+    fun openSupplierDetail(supplierId: String? = null, supplierName: String? = null) {
         supportFragmentManager.beginTransaction()
             .setCustomAnimations(
                 android.R.anim.fade_in,
@@ -99,7 +99,10 @@ class MainActivity : AppCompatActivity() {
                 android.R.anim.fade_in,
                 android.R.anim.fade_out
             )
-            .replace(R.id.clientFragmentContainer, SupplierDetailFragment())
+            .replace(
+                R.id.clientFragmentContainer,
+                SupplierDetailFragment.newInstance(supplierId, supplierName)
+            )
             .addToBackStack("supplier_detail")
             .commit()
         ClientNavHelper.setActiveTab(this, ClientNavHelper.Tab.NONE)

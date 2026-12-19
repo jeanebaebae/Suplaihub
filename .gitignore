@@ -1,7 +1,49 @@
+# ==========================================
+# IDE & OS (IntelliJ / Android Studio / macOS / Windows)
+# ==========================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.log
+
+# ==========================================
+# Environment & Secrets
+# ==========================================
 .env
 .env.*
 !.env.example
-node_modules/
+local.properties
+*.jks
+*.keystore
+
+# ==========================================
+# Android & Gradle (Folder Android/)
+# ==========================================
+Android/.gradle/
+Android/build/
+Android/app/build/
+Android/captures/
+Android/.externalNativeBuild/
+Android/.cxx/
+Android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ==========================================
+# Backend Node.js / TypeScript (Folder backend/)
+# ==========================================
 backend/node_modules/
-dist/
-.DS_Store
+backend/dist/
+backend/build/
+backend/coverage/
+backend/.cache/
+backend/*.tsbuildinfo
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
