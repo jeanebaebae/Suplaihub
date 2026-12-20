@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.example.suplaihub.data.model.ProductDto
 
 class SupplierDashboardActivity : AppCompatActivity() {
 
@@ -82,6 +83,20 @@ class SupplierDashboardActivity : AppCompatActivity() {
             )
             .replace(R.id.supplierFragmentContainer, AddProductFragment())
             .addToBackStack("add_product")
+            .commit()
+        SupplierNavHelper.setActiveTab(this, SupplierNavHelper.Tab.NONE)
+    }
+
+    fun openEditProduct(product: ProductDto) {
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.supplierFragmentContainer, EditProductFragment.newInstance(product))
+            .addToBackStack("edit_product")
             .commit()
         SupplierNavHelper.setActiveTab(this, SupplierNavHelper.Tab.NONE)
     }

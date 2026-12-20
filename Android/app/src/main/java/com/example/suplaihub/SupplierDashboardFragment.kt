@@ -63,6 +63,10 @@ class SupplierDashboardFragment : Fragment(R.layout.fragment_supplier_dashboard)
                 v.findViewById<TextView>(R.id.tvProductStock).text =
                     "${FormatUtils.formatNumber(item.stock)} $unit"
 
+                v.findViewById<ImageButton>(R.id.btnEditProduct).setOnClickListener {
+                    host.openEditProduct(item)
+                }
+
                 v.findViewById<ImageButton>(R.id.btnDeleteProduct).setOnClickListener {
                     confirmDeleteProduct(item)
                 }
