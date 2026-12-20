@@ -1,528 +1,520 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/rootLayout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/client_bg_white"
-    tools:context=".MainActivity">
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/rootLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/client_bg_white"
+        tools:context=".MainActivity">
 
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:paddingBottom="24dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+            android:id="@+id/scrollView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="20dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="20dp">
 
             <!-- Top Navigation / Branding Header -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="117dp"
-                    android:layout_height="40dp"
-                    android:contentDescription="@string/app_name"
-                    android:scaleType="fitStart"
-                    android:src="@drawable/logo_suplaihub_maroon" />
+                        android:layout_width="117dp"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="fitStart"
+                        android:src="@drawable/logo_suplaihub_maroon" />
 
                 <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
 
                 <FrameLayout
-                    android:id="@+id/btnCart"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:focusable="true">
+                        android:id="@+id/btnCart"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="Keranjang Belanja"
-                        android:src="@drawable/ic_client_cart" />
+                            android:layout_width="22dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Keranjang Belanja"
+                            android:src="@drawable/ic_client_cart" />
 
                     <View
-                        android:layout_width="9dp"
-                        android:layout_height="9dp"
-                        android:layout_gravity="top|end"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginEnd="5dp"
-                        android:background="@drawable/bg_circle_maroon_badge" />
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginEnd="5dp"
+                            android:background="@drawable/bg_circle_maroon_badge" />
                 </FrameLayout>
             </LinearLayout>
 
             <!-- Search Bar Section -->
             <FrameLayout
-                android:id="@+id/searchLayout"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_client_search_bar"
-                android:clickable="true"
-                android:focusable="true">
+                    android:id="@+id/searchLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_client_search_bar"
+                    android:clickable="true"
+                    android:focusable="true">
 
                 <ImageView
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="16dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_client_search" />
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:layout_marginStart="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_client_search" />
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center_vertical"
-                    android:includeFontPadding="false"
-                    android:paddingStart="44dp"
-                    android:paddingEnd="48dp"
-                    android:singleLine="true"
-                    android:text="Cari supplier, kategori, produk..."
-                    android:textColor="@color/client_text_subtle"
-                    android:textSize="13sp" />
-
-                <ImageView
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="15dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_client_filter" />
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:paddingStart="44dp"
+                        android:paddingEnd="16dp"
+                        android:singleLine="true"
+                        android:text="Cari supplier, kategori, produk..."
+                        android:textColor="@color/client_text_subtle"
+                        android:textSize="13sp" />
             </FrameLayout>
 
             <!-- Promotional / Hero Banner -->
             <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_hero_banner"
-                android:clipToOutline="true"
-                android:elevation="6dp">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_hero_banner"
+                    android:clipToOutline="true"
+                    android:elevation="6dp">
 
                 <!-- Decorative Ring Top Right -->
                 <View
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="16dp"
-                    android:background="@drawable/bg_hero_ring" />
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="@drawable/bg_hero_ring" />
 
                 <!-- Decorative Factory Silhouette Bottom Right -->
                 <ImageView
-                    android:layout_width="84dp"
-                    android:layout_height="87dp"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginEnd="12dp"
-                    android:layout_marginBottom="8dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_hero_factory" />
+                        android:layout_width="84dp"
+                        android:layout_height="87dp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="12dp"
+                        android:layout_marginBottom="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_hero_factory" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
 
                     <!-- Badge Pill -->
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_hero_badge"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingTop="3dp"
-                        android:paddingEnd="10dp"
-                        android:paddingBottom="3dp">
-
-                        <ImageView
-                            android:layout_width="9dp"
-                            android:layout_height="9dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_hero_shield" />
-
-                        <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:fontFamily="@font/poppins_bold"
-                            android:includeFontPadding="false"
-                            android:letterSpacing="0.03"
-                            android:text="GARANSI PASOKAN"
-                            android:textColor="#FDF2F2"
-                            android:textSize="9.5sp" />
+                            android:background="@drawable/bg_hero_badge"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="10dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="3dp">
+
+                        <ImageView
+                                android:layout_width="9dp"
+                                android:layout_height="9dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_hero_shield" />
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="5dp"
+                                android:fontFamily="@font/poppins_bold"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.03"
+                                android:text="GARANSI PASOKAN"
+                                android:textColor="#FDF2F2"
+                                android:textSize="9.5sp" />
                     </LinearLayout>
 
                     <TextView
-                        android:layout_width="235dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/poppins_bold"
-                        android:includeFontPadding="false"
-                        android:lineSpacingExtra="2dp"
-                        android:text="Kebutuhan Industri &amp; UMKM,\nTerkirim Cepat."
-                        android:textColor="@color/white"
-                        android:textSize="15.5sp" />
-
-                    <TextView
-                        android:layout_width="235dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:includeFontPadding="false"
-                        android:lineSpacingExtra="2dp"
-                        android:text="Dapatkan kuotasi grosir langsung dari pabrik\ntangan pertama."
-                        android:textColor="#FCE7E7"
-                        android:textSize="10.5sp" />
-
-                    <LinearLayout
-                        android:id="@+id/btnExploreSupplier"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:background="@drawable/bg_hero_cta"
-                        android:clickable="true"
-                        android:elevation="1dp"
-                        android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="14dp"
-                        android:paddingTop="7dp"
-                        android:paddingEnd="14dp"
-                        android:paddingBottom="7dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="235dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
                             android:fontFamily="@font/poppins_bold"
                             android:includeFontPadding="false"
-                            android:text="Jelajahi Supplier"
-                            android:textColor="@color/suplaihub_maroon_text"
-                            android:textSize="11.5sp" />
+                            android:lineSpacingExtra="2dp"
+                            android:text="Kebutuhan Industri &amp; UMKM,\nTerkirim Cepat."
+                            android:textColor="@color/white"
+                            android:textSize="15.5sp" />
+
+                    <TextView
+                            android:layout_width="235dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:includeFontPadding="false"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Dapatkan kuotasi grosir langsung dari pabrik\ntangan pertama."
+                            android:textColor="#FCE7E7"
+                            android:textSize="10.5sp" />
+
+                    <LinearLayout
+                            android:id="@+id/btnExploreSupplier"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_hero_cta"
+                            android:clickable="true"
+                            android:elevation="1dp"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingTop="7dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="7dp">
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:includeFontPadding="false"
+                                android:text="Jelajahi Supplier"
+                                android:textColor="@color/suplaihub_maroon_text"
+                                android:textSize="11.5sp" />
 
                         <ImageView
-                            android:layout_width="12dp"
-                            android:layout_height="12dp"
-                            android:layout_marginStart="6dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_arrow_right_small" />
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_marginStart="6dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_arrow_right_small" />
                     </LinearLayout>
                 </LinearLayout>
             </FrameLayout>
 
             <!-- Kategori Suplai Header -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins_bold"
-                    android:includeFontPadding="false"
-                    android:text="Kategori Suplai"
-                    android:textColor="@color/client_text_primary"
-                    android:textSize="14sp" />
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins_bold"
+                        android:includeFontPadding="false"
+                        android:text="Kategori Suplai"
+                        android:textColor="@color/client_text_primary"
+                        android:textSize="14sp" />
 
                 <TextView
-                    android:id="@+id/tvAllCategories"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:fontFamily="@font/poppins_bold"
-                    android:includeFontPadding="false"
-                    android:text="Semua (18)"
-                    android:textColor="@color/suplaihub_maroon_text"
-                    android:textSize="12sp" />
+                        android:id="@+id/tvAllCategories"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/poppins_bold"
+                        android:includeFontPadding="false"
+                        android:text="Semua (18)"
+                        android:textColor="@color/suplaihub_maroon_text"
+                        android:textSize="12sp" />
             </LinearLayout>
 
             <!-- 5 Category Tiles -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
 
                 <!-- 1. Bahan Baku -->
                 <LinearLayout
-                    android:id="@+id/catBahanBaku"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
+                        android:id="@+id/catBahanBaku"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                     <FrameLayout
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_cat_rose"
-                        android:elevation="1dp">
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_cat_rose"
+                            android:elevation="1dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_cat_cube" />
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cat_cube" />
                     </FrameLayout>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:lineSpacingExtra="1dp"
-                        android:text="Bahan\nBaku"
-                        android:textColor="#334155"
-                        android:textSize="10.5sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:lineSpacingExtra="1dp"
+                            android:text="Bahan\nBaku"
+                            android:textColor="#334155"
+                            android:textSize="10.5sp" />
                 </LinearLayout>
 
                 <!-- 2. Kemasan -->
                 <LinearLayout
-                    android:id="@+id/catKemasan"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
+                        android:id="@+id/catKemasan"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                     <FrameLayout
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_cat_amber"
-                        android:elevation="1dp">
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_cat_amber"
+                            android:elevation="1dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_cat_box" />
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cat_box" />
                     </FrameLayout>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="Kemasan"
-                        android:textColor="#334155"
-                        android:textSize="10.5sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="Kemasan"
+                            android:textColor="#334155"
+                            android:textSize="10.5sp" />
                 </LinearLayout>
 
                 <!-- 3. Logistik -->
                 <LinearLayout
-                    android:id="@+id/catLogistik"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
+                        android:id="@+id/catLogistik"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                     <FrameLayout
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_cat_blue"
-                        android:elevation="1dp">
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_cat_blue"
+                            android:elevation="1dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_cat_truck" />
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cat_truck" />
                     </FrameLayout>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="Logistik"
-                        android:textColor="#334155"
-                        android:textSize="10.5sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="Logistik"
+                            android:textColor="#334155"
+                            android:textSize="10.5sp" />
                 </LinearLayout>
 
                 <!-- 4. Mesin -->
                 <LinearLayout
-                    android:id="@+id/catMesin"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
+                        android:id="@+id/catMesin"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                     <FrameLayout
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_cat_green"
-                        android:elevation="1dp">
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_cat_green"
+                            android:elevation="1dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_cat_gear" />
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cat_gear" />
                     </FrameLayout>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="Mesin"
-                        android:textColor="#334155"
-                        android:textSize="10.5sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="Mesin"
+                            android:textColor="#334155"
+                            android:textSize="10.5sp" />
                 </LinearLayout>
 
                 <!-- 5. Jasa B2B -->
                 <LinearLayout
-                    android:id="@+id/catJasaB2B"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
+                        android:id="@+id/catJasaB2B"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                     <FrameLayout
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_cat_purple"
-                        android:elevation="1dp">
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_cat_purple"
+                            android:elevation="1dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_cat_wrench" />
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_cat_wrench" />
                     </FrameLayout>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="Jasa B2B"
-                        android:textColor="#334155"
-                        android:textSize="10.5sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="Jasa B2B"
+                            android:textColor="#334155"
+                            android:textSize="10.5sp" />
                 </LinearLayout>
             </LinearLayout>
 
             <!-- Supplier Unggulan Header -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins_bold"
-                    android:includeFontPadding="false"
-                    android:text="Semua Supplier"
-                    android:textColor="@color/client_text_primary"
-                    android:textSize="14sp" />
-
-                <LinearLayout
-                    android:id="@+id/btnSeeAllSuppliers"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
+                    android:layout_marginTop="24dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                <TextView
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:fontFamily="@font/poppins_bold"
                         android:includeFontPadding="false"
-                        android:text="Lihat Semua"
-                        android:textColor="@color/suplaihub_maroon_text"
-                        android:textSize="12sp" />
+                        android:text="Semua Supplier"
+                        android:textColor="@color/client_text_primary"
+                        android:textSize="14sp" />
+
+                <LinearLayout
+                        android:id="@+id/btnSeeAllSuppliers"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_bold"
+                            android:includeFontPadding="false"
+                            android:text="Lihat Semua"
+                            android:textColor="@color/suplaihub_maroon_text"
+                            android:textSize="12sp" />
 
                     <ImageView
-                        android:layout_width="11dp"
-                        android:layout_height="11dp"
-                        android:layout_marginStart="2dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_chevron_right_small" />
+                            android:layout_width="11dp"
+                            android:layout_height="11dp"
+                            android:layout_marginStart="2dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_chevron_right_small" />
                 </LinearLayout>
             </LinearLayout>
 
             <!-- Dynamic Supplier List from API -->
             <TextView
-                android:id="@+id/tvSuppliersStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:fontFamily="@font/poppins_regular"
-                android:gravity="center"
-                android:text="Memuat daftar supplier..."
-                android:textColor="@color/client_text_subtle"
-                android:textSize="12.5sp" />
+                    android:id="@+id/tvSuppliersStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="Memuat daftar supplier..."
+                    android:textColor="@color/client_text_subtle"
+                    android:textSize="12.5sp" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvHomeSuppliers"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"
-                android:visibility="gone" />
+                    android:id="@+id/rvHomeSuppliers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
