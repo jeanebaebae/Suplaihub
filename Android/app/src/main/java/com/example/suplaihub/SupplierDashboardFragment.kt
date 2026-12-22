@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -16,6 +17,7 @@ import com.example.suplaihub.data.api.ApiClient
 import com.example.suplaihub.data.model.ProductDto
 import com.example.suplaihub.data.repository.ProductRepository
 import com.example.suplaihub.data.util.FormatUtils
+import com.example.suplaihub.data.util.ProductImageLoader
 import kotlinx.coroutines.launch
 
 class SupplierDashboardFragment : Fragment(R.layout.fragment_supplier_dashboard) {
@@ -53,6 +55,14 @@ class SupplierDashboardFragment : Fragment(R.layout.fragment_supplier_dashboard)
                 val item = myProducts[position]
                 val v = holder.itemView
                 val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
+
+                val ivProductImage = v.findViewById<ImageView>(R.id.ivProductImage)
+                ProductImageLoader.load(
+                    imageView = ivProductImage,
+                    rawUrl = item.imageUrl,
+                    fallbackResId = R.drawable.img_supplier_pp,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
 
                 v.findViewById<TextView>(R.id.tvCategoryName).text =
                     item.categories?.name ?: "Umum"

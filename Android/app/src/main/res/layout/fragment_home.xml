@@ -253,7 +253,7 @@
                         android:focusable="true"
                         android:fontFamily="@font/poppins_bold"
                         android:includeFontPadding="false"
-                        android:text="Semua (18)"
+                        android:text="Semua (5)"
                         android:textColor="@color/suplaihub_maroon_text"
                         android:textSize="12sp" />
             </LinearLayout>
@@ -291,6 +291,7 @@
                     </FrameLayout>
 
                     <TextView
+                            android:id="@+id/tvCatBahanBaku"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -329,6 +330,7 @@
                     </FrameLayout>
 
                     <TextView
+                            android:id="@+id/tvCatKemasan"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -366,6 +368,7 @@
                     </FrameLayout>
 
                     <TextView
+                            android:id="@+id/tvCatLogistik"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -403,6 +406,7 @@
                     </FrameLayout>
 
                     <TextView
+                            android:id="@+id/tvCatMesin"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -414,7 +418,7 @@
                             android:textSize="10.5sp" />
                 </LinearLayout>
 
-                <!-- 5. Jasa B2B -->
+                <!-- 5. Jasa -->
                 <LinearLayout
                         android:id="@+id/catJasaB2B"
                         android:layout_width="0dp"
@@ -440,13 +444,14 @@
                     </FrameLayout>
 
                     <TextView
+                            android:id="@+id/tvCatJasa"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:fontFamily="@font/poppins_semibold"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:text="Jasa B2B"
+                            android:text="Jasa"
                             android:textColor="#334155"
                             android:textSize="10.5sp" />
                 </LinearLayout>

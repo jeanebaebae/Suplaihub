@@ -28,7 +28,16 @@ class SupplierDashboardActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            rootLayout.setPadding(bars.left, bars.top, bars.right, 0)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val isImeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+
+            bottomNav.visibility = if (isImeVisible) View.GONE else View.VISIBLE
+            rootLayout.setPadding(
+                bars.left,
+                bars.top,
+                bars.right,
+                if (isImeVisible) ime.bottom else 0
+            )
             bottomNav.setPadding(
                 bottomNav.paddingLeft,
                 bottomNav.paddingTop,

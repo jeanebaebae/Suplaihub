@@ -16,6 +16,7 @@ import com.example.suplaihub.data.api.ApiClient
 import com.example.suplaihub.data.model.CartItemDto
 import com.example.suplaihub.data.repository.CartRepository
 import com.example.suplaihub.data.util.FormatUtils
+import com.example.suplaihub.data.util.ProductImageLoader
 import kotlinx.coroutines.launch
 
 class CartFragment : Fragment(R.layout.fragment_cart) {
@@ -74,6 +75,14 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
                     notifyItemChanged(holder.bindingAdapterPosition)
                     updateTotalUi()
                 }
+
+                val ivCartProductImage = v.findViewById<ImageView>(R.id.ivCartProductImage)
+                ProductImageLoader.load(
+                    imageView = ivCartProductImage,
+                    rawUrl = product?.imageUrl,
+                    fallbackResId = R.drawable.img_product_pp_cart,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
 
                 v.findViewById<TextView>(R.id.tvSupplierName).text =
                     (product?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "SUPPLIER").uppercase()

@@ -73,25 +73,69 @@
                         android:paddingTop="24dp"
                         android:paddingBottom="24dp">
 
-                    <!-- Avatar Circle with Ring -->
+                    <!-- Avatar Circle with Ring + Edit Pencil -->
                     <FrameLayout
-                            android:layout_width="96dp"
-                            android:layout_height="96dp"
-                            android:background="@drawable/bg_circle_avatar_ring"
-                            android:elevation="1dp"
-                            android:padding="4dp">
+                            android:id="@+id/avatarContainer"
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:clickable="true"
+                            android:focusable="true">
 
-                        <TextView
-                                android:id="@+id/tvAvatarInitials"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/bg_circle_maroon"
-                                android:fontFamily="@font/poppins_bold"
-                                android:gravity="center"
-                                android:includeFontPadding="false"
-                                android:text="BS"
-                                android:textColor="@color/white"
-                                android:textSize="22sp" />
+                        <FrameLayout
+                                android:layout_width="96dp"
+                                android:layout_height="96dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_avatar_ring"
+                                android:elevation="1dp"
+                                android:padding="4dp">
+
+                            <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    app:cardBackgroundColor="@android:color/transparent"
+                                    app:cardCornerRadius="44dp"
+                                    app:cardElevation="0dp"
+                                    app:strokeWidth="0dp">
+
+                                <FrameLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent">
+
+                                    <TextView
+                                            android:id="@+id/tvAvatarInitials"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:background="@drawable/bg_circle_maroon"
+                                            android:fontFamily="@font/poppins_bold"
+                                            android:gravity="center"
+                                            android:includeFontPadding="false"
+                                            android:text="BS"
+                                            android:textColor="@color/white"
+                                            android:textSize="22sp" />
+
+                                    <ImageView
+                                            android:id="@+id/ivAvatarPhoto"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:contentDescription="Foto Profil"
+                                            android:scaleType="centerCrop"
+                                            android:visibility="gone" />
+                                </FrameLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                        </FrameLayout>
+
+                        <ImageButton
+                                android:id="@+id/btnEditAvatar"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="bottom|end"
+                                android:background="@drawable/bg_pill_white"
+                                android:contentDescription="Ubah Foto Profil"
+                                android:elevation="4dp"
+                                android:padding="7dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_client_pencil"
+                                app:tint="@color/suplaihub_maroon_text" />
                     </FrameLayout>
 
                     <LinearLayout

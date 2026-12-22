@@ -8,6 +8,8 @@ data class CartProductDto(
     val price: Double,
     val stock: Int,
     val unit: String? = null,
+    @SerializedName("image_url")
+    val imageUrl: String? = null,
     val suppliers: SupplierNameDto? = null
 )
 

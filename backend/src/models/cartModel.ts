@@ -41,6 +41,7 @@ export const getCartByUser = async (userId: string) => {
                 price,
                 stock,
                 unit,
+                image_url,
                 suppliers (
                 company_name
                 )

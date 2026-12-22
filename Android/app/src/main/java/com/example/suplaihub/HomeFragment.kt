@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.suplaihub.data.api.ApiClient
 import com.example.suplaihub.data.repository.ProductRepository
 import com.example.suplaihub.data.util.FormatUtils
+import com.example.suplaihub.data.util.ProductImageLoader
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -20,6 +22,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private data class HomeSupplierUi(
         val supplierId: String,
         val name: String,
+        val avatarUrl: String?,
         val categorySummary: String,
         val productCount: Int,
         val minPrice: Double
@@ -52,20 +55,50 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             host.openSearch("", openSupplierTab = true)
         }
 
-        view.findViewById<View>(R.id.catBahanBaku).setOnClickListener {
-            host.openSearch("Bahan Baku Plastik", openSupplierTab = false)
-        }
-        view.findViewById<View>(R.id.catKemasan).setOnClickListener {
-            host.openSearch("Kemasan", openSupplierTab = false)
-        }
-        view.findViewById<View>(R.id.catLogistik).setOnClickListener {
-            host.openSearch("Logistik", openSupplierTab = true)
-        }
-        view.findViewById<View>(R.id.catMesin).setOnClickListener {
-            host.openSearch("Mesin", openSupplierTab = false)
-        }
-        view.findViewById<View>(R.id.catJasaB2B).setOnClickListener {
-            host.openSearch("Jasa B2B", openSupplierTab = true)
+        data class CategorySlot(
+            val container: View,
+            val labelView: TextView,
+            val slug: String,
+            var categoryName: String
+        )
+
+        val categorySlots = listOf(
+            CategorySlot(
+                container = view.findViewById(R.id.catBahanBaku),
+                labelView = view.findViewById(R.id.tvCatBahanBaku),
+                slug = "bahan-baku",
+                categoryName = "Bahan Baku"
+            ),
+            CategorySlot(
+                container = view.findViewById(R.id.catKemasan),
+                labelView = view.findViewById(R.id.tvCatKemasan),
+                slug = "kemasan",
+                categoryName = "Kemasan"
+            ),
+            CategorySlot(
+                container = view.findViewById(R.id.catLogistik),
+                labelView = view.findViewById(R.id.tvCatLogistik),
+                slug = "logistik",
+                categoryName = "Logistik"
+            ),
+            CategorySlot(
+                container = view.findViewById(R.id.catMesin),
+                labelView = view.findViewById(R.id.tvCatMesin),
+                slug = "mesin",
+                categoryName = "Mesin"
+            ),
+            CategorySlot(
+                container = view.findViewById(R.id.catJasaB2B),
+                labelView = view.findViewById(R.id.tvCatJasa),
+                slug = "jasa",
+                categoryName = "Jasa"
+            )
+        )
+
+        categorySlots.forEach { slot ->
+            slot.container.setOnClickListener {
+                host.openSearch(slot.categoryName, openSupplierTab = false)
+            }
         }
 
         val tvSuppliersStatus = view.findViewById<TextView>(R.id.tvSuppliersStatus)
@@ -82,6 +115,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
                 val item = supplierList[position]
                 val v = holder.itemView
+
+                val ivSupplierAvatar = v.findViewById<ImageView>(R.id.ivSupplierAvatar)
+                val ivSupplierPlaceholder = v.findViewById<View>(R.id.ivSupplierPlaceholder)
+                ProductImageLoader.loadOptional(
+                    imageView = ivSupplierAvatar,
+                    placeholderView = ivSupplierPlaceholder,
+                    rawUrl = item.avatarUrl,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
 
                 v.findViewById<TextView>(R.id.tvSupplierName).text = item.name
                 v.findViewById<TextView>(R.id.tvSupplierCategories).text = item.categorySummary
@@ -108,9 +150,25 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         viewLifecycleOwner.lifecycleScope.launch {
             productRepository.getCategories().onSuccess { response ->
-                val count = response.data?.size ?: 0
-                if (count > 0) {
-                    tvAllCategories.text = "Semua ($count)"
+                val categories = response.data.orEmpty()
+                if (categories.isNotEmpty()) {
+                    tvAllCategories.text = "Semua (${categories.size})"
+                    categorySlots.forEachIndexed { index, slot ->
+                        val matched = categories.firstOrNull {
+                            it.slug.equals(slot.slug, ignoreCase = true) ||
+                                it.name.equals(slot.categoryName, ignoreCase = true)
+                        } ?: categories.getOrNull(index)
+
+                        if (matched != null && matched.name.isNotBlank()) {
+                            val exactName = matched.name.trim()
+                            slot.categoryName = exactName
+                            slot.labelView.text = if (exactName.equals("Bahan Baku", ignoreCase = true)) {
+                                "Bahan\nBaku"
+                            } else {
+                                exactName
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -125,7 +183,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             result.onSuccess { response ->
                 val products = response.data.orEmpty()
                 val grouped = products.groupBy { it.supplierId }.map { (supplierId, items) ->
-                    val name = items.firstOrNull()?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
+                    val supplierUser = items.firstOrNull()?.suppliers?.users
+                    val name = supplierUser?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
+                    val avatarUrl = supplierUser?.avatarUrl?.takeIf { it.isNotBlank() }
                     val categorySummary = items.mapNotNull { it.categories?.name }
                         .distinct()
                         .joinToString(", ")
@@ -134,6 +194,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     HomeSupplierUi(
                         supplierId = supplierId,
                         name = name,
+                        avatarUrl = avatarUrl,
                         categorySummary = categorySummary,
                         productCount = items.size,
                         minPrice = minPrice

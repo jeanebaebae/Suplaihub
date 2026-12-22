@@ -9,6 +9,7 @@ export interface ProductEntity {
     price: number;
     stock: number;
     unit?: string | null;
+    image_url?: string | null;
     is_active: boolean;
     created_at?: string;
 }
@@ -41,6 +42,7 @@ export const createProduct = async (productData: {
     price: number;
     stock: number;
     unit?: string;
+    image_url?: string;
 }): Promise<ProductEntity> => {
     const { data, error } = await supabase
         .from('products')
@@ -55,10 +57,20 @@ export const createProduct = async (productData: {
 export const getAllProducts = async (): Promise<ProductEntity[]> => {
     const { data, error } = await supabase
         .from('products')
-        .select('*, categories(name), suppliers(users(full_name, address))')
+        .select('*, categories(name), suppliers(users(full_name, address, avatar_url))')
         .order('created_at', { ascending: false });
 
-    if (error) throw new Error(error.message);
+    if (error) {
+        if (error.message.includes('avatar_url')) {
+            const fallback = await supabase
+                .from('products')
+                .select('*, categories(name), suppliers(users(full_name, address))')
+                .order('created_at', { ascending: false });
+            if (fallback.error) throw new Error(fallback.error.message);
+            return fallback.data as ProductEntity[];
+        }
+        throw new Error(error.message);
+    }
     return data as ProductEntity[];
 };
 

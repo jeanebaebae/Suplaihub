@@ -17,6 +17,7 @@ import com.example.suplaihub.data.model.ProductDto
 import com.example.suplaihub.data.repository.CartRepository
 import com.example.suplaihub.data.repository.ProductRepository
 import com.example.suplaihub.data.util.FormatUtils
+import com.example.suplaihub.data.util.ProductImageLoader
 import kotlinx.coroutines.launch
 
 class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
@@ -29,6 +30,7 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
         val supplierId = arguments?.getString(ARG_SUPPLIER_ID)
         val supplierName = arguments?.getString(ARG_SUPPLIER_NAME)
 
+        val ivSupplierDetailAvatar = view.findViewById<ImageView>(R.id.ivSupplierDetailAvatar)
         val tvSupplierDetailName = view.findViewById<TextView>(R.id.tvSupplierDetailName)
         val tvSupplierDetailAddress = view.findViewById<TextView>(R.id.tvSupplierDetailAddress)
         if (!supplierName.isNullOrBlank()) {
@@ -56,8 +58,13 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
                 val v = holder.itemView
                 val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
 
-                v.findViewById<ImageView>(R.id.ivProductImage)
-                    .setImageResource(R.drawable.img_product_pp_detail)
+                val ivProductImage = v.findViewById<ImageView>(R.id.ivProductImage)
+                ProductImageLoader.load(
+                    imageView = ivProductImage,
+                    rawUrl = item.imageUrl,
+                    fallbackResId = R.drawable.img_product_pp_detail,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
                 v.findViewById<TextView>(R.id.tvCategoryTag).apply {
                     text = (item.categories?.name ?: "UMUM").uppercase()
                     setTextColor(Color.parseColor("#750608"))
@@ -113,6 +120,12 @@ class SupplierDetailFragment : Fragment(R.layout.fragment_supplier_detail) {
                 }
                 val address = supplierUser?.address?.trim()
                 tvSupplierDetailAddress.text = address?.takeIf { it.isNotEmpty() } ?: "Alamat belum diatur"
+                ProductImageLoader.load(
+                    imageView = ivSupplierDetailAvatar,
+                    rawUrl = supplierUser?.avatarUrl,
+                    fallbackResId = R.drawable.img_logo_cv_plastindo,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
             }.onFailure { error ->
                 Toast.makeText(
                     requireContext(),

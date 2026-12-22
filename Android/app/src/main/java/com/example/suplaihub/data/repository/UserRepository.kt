@@ -6,6 +6,8 @@ import com.example.suplaihub.data.model.ApiResponse
 import com.example.suplaihub.data.model.ProfileDto
 import com.example.suplaihub.data.model.UpdateProfileData
 import com.example.suplaihub.data.model.UpdateProfileRequest
+import com.example.suplaihub.data.model.UploadAvatarData
+import com.example.suplaihub.data.model.UploadAvatarRequest
 
 class UserRepository(private val userApiService: UserApiService) {
 
@@ -26,6 +28,22 @@ class UserRepository(private val userApiService: UserApiService) {
                     address = address?.trim()?.takeIf { it.isNotEmpty() },
                     companyName = companyName?.trim()?.takeIf { it.isNotEmpty() },
                     description = description?.trim()?.takeIf { it.isNotEmpty() }
+                )
+            )
+        }
+    }
+
+    suspend fun uploadAvatar(
+        imageBase64: String,
+        mimeType: String,
+        fileName: String? = null
+    ): Result<ApiResponse<UploadAvatarData>> {
+        return ApiClient.safeApiCall {
+            userApiService.uploadAvatar(
+                UploadAvatarRequest(
+                    imageBase64 = imageBase64,
+                    mimeType = mimeType,
+                    fileName = fileName
                 )
             )
         }

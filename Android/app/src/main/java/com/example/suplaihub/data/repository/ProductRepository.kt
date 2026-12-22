@@ -7,6 +7,8 @@ import com.example.suplaihub.data.model.CategoryDto
 import com.example.suplaihub.data.model.CreateProductRequest
 import com.example.suplaihub.data.model.ProductDto
 import com.example.suplaihub.data.model.UpdateProductRequest
+import com.example.suplaihub.data.model.UploadProductImageData
+import com.example.suplaihub.data.model.UploadProductImageRequest
 
 class ProductRepository(private val productApiService: ProductApiService) {
 
@@ -22,13 +24,30 @@ class ProductRepository(private val productApiService: ProductApiService) {
         return ApiClient.safeApiCall { productApiService.getMyProducts() }
     }
 
+    suspend fun uploadProductImage(
+        imageBase64: String,
+        mimeType: String,
+        fileName: String? = null
+    ): Result<ApiResponse<UploadProductImageData>> {
+        return ApiClient.safeApiCall {
+            productApiService.uploadProductImage(
+                UploadProductImageRequest(
+                    imageBase64 = imageBase64,
+                    mimeType = mimeType,
+                    fileName = fileName
+                )
+            )
+        }
+    }
+
     suspend fun addProduct(
         categoryId: String?,
         name: String,
         description: String? = null,
         price: Double,
         stock: Int,
-        unit: String? = null
+        unit: String? = null,
+        imageUrl: String? = null
     ): Result<ApiResponse<ProductDto>> {
         return ApiClient.safeApiCall {
             productApiService.addProduct(
@@ -38,7 +57,8 @@ class ProductRepository(private val productApiService: ProductApiService) {
                     description = description?.trim()?.takeIf { it.isNotEmpty() },
                     price = price,
                     stock = stock,
-                    unit = unit?.trim()?.takeIf { it.isNotEmpty() }
+                    unit = unit?.trim()?.takeIf { it.isNotEmpty() },
+                    imageUrl = imageUrl?.trim()?.takeIf { it.isNotEmpty() }
                 )
             )
         }

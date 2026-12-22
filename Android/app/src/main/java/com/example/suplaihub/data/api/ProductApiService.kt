@@ -5,6 +5,8 @@ import com.example.suplaihub.data.model.CategoryDto
 import com.example.suplaihub.data.model.CreateProductRequest
 import com.example.suplaihub.data.model.ProductDto
 import com.example.suplaihub.data.model.UpdateProductRequest
+import com.example.suplaihub.data.model.UploadProductImageData
+import com.example.suplaihub.data.model.UploadProductImageRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -23,6 +25,11 @@ interface ProductApiService {
 
     @GET("api/products/my-products")
     suspend fun getMyProducts(): Response<ApiResponse<List<ProductDto>>>
+
+    @POST("api/products/upload-image")
+    suspend fun uploadProductImage(
+        @Body request: UploadProductImageRequest
+    ): Response<ApiResponse<UploadProductImageData>>
 
     @POST("api/products")
     suspend fun addProduct(

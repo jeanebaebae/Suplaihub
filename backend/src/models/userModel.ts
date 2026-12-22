@@ -8,6 +8,7 @@ export interface UserEntity {
     full_name: string;
     phone?: string | null;
     address?: string | null;
+    avatar_url?: string | null;
     role: UserRole;
     created_at?: string;
     updated_at?: string;
@@ -35,11 +36,23 @@ export const findUserByEmail = async (email: string): Promise<UserEntity | null>
 export const findUserById = async (userId: string): Promise<Omit<UserEntity, 'password_hash'> | null> => {
     const { data, error } = await supabase
         .from('users')
-        .select('id, email, full_name, phone, address, role, created_at')
+        .select('id, email, full_name, phone, address, avatar_url, role, created_at')
         .eq('id', userId)
         .single();
 
-    if (error || !data) return null;
+    if (error) {
+        if (error.message.includes('avatar_url')) {
+            const fallback = await supabase
+                .from('users')
+                .select('id, email, full_name, phone, address, role, created_at')
+                .eq('id', userId)
+                .single();
+            if (fallback.error || !fallback.data) return null;
+            return fallback.data;
+        }
+        return null;
+    }
+    if (!data) return null;
     return data;
 };
 
@@ -92,24 +105,39 @@ export const createSupplier = async (supplierData: {
 
 export const updateUserProfile = async (
     userId: string,
-    updateData: { full_name?: string; address?: string | null }
+    updateData: { full_name?: string; address?: string | null; avatar_url?: string | null }
 ) => {
-    const payload: { full_name?: string; address?: string | null } = {};
+    const payload: { full_name?: string; address?: string | null; avatar_url?: string | null } = {};
     if (updateData.full_name !== undefined) {
         payload.full_name = updateData.full_name;
     }
     if (updateData.address !== undefined) {
         payload.address = updateData.address;
     }
+    if (updateData.avatar_url !== undefined) {
+        payload.avatar_url = updateData.avatar_url;
+    }
 
     const { data, error } = await supabase
         .from('users')
         .update(payload)
         .eq('id', userId)
-        .select('id, email, full_name, phone, address, role, created_at')
+        .select('id, email, full_name, phone, address, avatar_url, role, created_at')
         .single();
 
-    if (error) throw new Error(error.message);
+    if (error) {
+        if (updateData.avatar_url === undefined && error.message.includes('avatar_url')) {
+            const fallback = await supabase
+                .from('users')
+                .update(payload)
+                .eq('id', userId)
+                .select('id, email, full_name, phone, address, role, created_at')
+                .single();
+            if (fallback.error) throw new Error(fallback.error.message);
+            return fallback.data;
+        }
+        throw new Error(error.message);
+    }
     return data;
 };
 

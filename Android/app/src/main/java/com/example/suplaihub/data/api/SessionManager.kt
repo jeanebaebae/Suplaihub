@@ -36,6 +36,12 @@ class SessionManager(context: Context) {
             .apply()
     }
 
+    fun saveAvatarUrl(avatarUrl: String?) {
+        prefs.edit()
+            .putString(KEY_AVATAR_URL, avatarUrl)
+            .apply()
+    }
+
     fun getToken(): String? = prefs.getString(KEY_TOKEN, null)
 
     fun getRole(): String? = prefs.getString(KEY_ROLE, null)
@@ -47,6 +53,8 @@ class SessionManager(context: Context) {
     fun getFullName(): String? = prefs.getString(KEY_FULL_NAME, null)
 
     fun getAddress(): String? = prefs.getString(KEY_ADDRESS, null)
+
+    fun getAvatarUrl(): String? = prefs.getString(KEY_AVATAR_URL, null)
 
     fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
 
@@ -62,5 +70,6 @@ class SessionManager(context: Context) {
         private const val KEY_FULL_NAME = "user_full_name"
         private const val KEY_ROLE = "user_role"
         private const val KEY_ADDRESS = "user_address"
+        private const val KEY_AVATAR_URL = "user_avatar_url"
     }
 }

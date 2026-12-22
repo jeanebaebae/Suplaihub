@@ -45,6 +45,14 @@
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_tab_building" />
 
+                    <ImageView
+                        android:id="@+id/ivSupplierAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Foto Profil Supplier"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
                     <TextView
                         android:id="@+id/tvBadgeRibbon"
                         android:layout_width="match_parent"

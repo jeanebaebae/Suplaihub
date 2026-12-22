@@ -29,6 +29,7 @@ import com.example.suplaihub.data.repository.CartRepository
 import com.example.suplaihub.data.repository.ProductRepository
 import com.example.suplaihub.data.repository.UserRepository
 import com.example.suplaihub.data.util.FormatUtils
+import com.example.suplaihub.data.util.ProductImageLoader
 import kotlinx.coroutines.launch
 
 class SearchFragment : Fragment(R.layout.fragment_search) {
@@ -38,6 +39,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private data class SearchSupplierUi(
         val supplierId: String,
         val name: String,
+        val avatarUrl: String?,
         val categorySummary: String,
         val productCount: Int,
         val minPrice: Double,
@@ -115,8 +117,13 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 val unit = item.unit?.takeIf { it.isNotBlank() } ?: "kg"
                 val supplierName = item.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
 
-                v.findViewById<ImageView>(R.id.ivProductImage)
-                    .setImageResource(R.drawable.img_product_pp_search)
+                val ivProductImage = v.findViewById<ImageView>(R.id.ivProductImage)
+                ProductImageLoader.load(
+                    imageView = ivProductImage,
+                    rawUrl = item.imageUrl,
+                    fallbackResId = R.drawable.img_product_pp_search,
+                    scope = viewLifecycleOwner.lifecycleScope
+                )
                 v.findViewById<TextView>(R.id.tvMinOrder).text = supplierName
                 v.findViewById<TextView>(R.id.tvCategoryTag).apply {
                     text = (item.categories?.name ?: "UMUM").uppercase()
@@ -172,10 +179,17 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 val item = filteredSuppliers[position]
                 val v = holder.itemView
                 val ivIcon = v.findViewById<ImageView>(R.id.ivSupplierIcon)
+                val ivSupplierAvatar = v.findViewById<ImageView>(R.id.ivSupplierAvatar)
                 ivIcon.setImageResource(R.drawable.ic_tab_building)
                 ImageViewCompat.setImageTintList(
                     ivIcon,
                     ColorStateList.valueOf(Color.parseColor("#750608"))
+                )
+                ProductImageLoader.loadOptional(
+                    imageView = ivSupplierAvatar,
+                    placeholderView = ivIcon,
+                    rawUrl = item.avatarUrl,
+                    scope = viewLifecycleOwner.lifecycleScope
                 )
                 v.findViewById<TextView>(R.id.tvBadgeRibbon).apply {
                     text = "SUPPLIER"
@@ -275,7 +289,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             productAdapter.notifyDataSetChanged()
 
             val grouped = matches.groupBy { it.supplierId }.map { (supplierId, items) ->
-                val supplierName = items.firstOrNull()?.suppliers?.users?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
+                val supplierUser = items.firstOrNull()?.suppliers?.users
+                val supplierName = supplierUser?.fullName?.takeIf { it.isNotBlank() } ?: "Supplier"
+                val avatarUrl = supplierUser?.avatarUrl?.takeIf { it.isNotBlank() }
                 val categories = items.mapNotNull { it.categories?.name }.distinct()
                     .joinToString(", ")
                     .ifBlank { "Berbagai kategori" }
@@ -283,6 +299,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 SearchSupplierUi(
                     supplierId = supplierId,
                     name = supplierName,
+                    avatarUrl = avatarUrl,
                     categorySummary = categories,
                     productCount = items.size,
                     minPrice = minPrice

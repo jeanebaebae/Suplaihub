@@ -2,6 +2,7 @@ import { Router } from "express";
 import { 
     getCategories,
     addProduct,
+    uploadProductImage,
     getMyProduct,
     editProduct,
     removeProduct,
@@ -18,6 +19,7 @@ router.get('/categories', getCategories);
 // untuk supplier saja (protected)
 router.use(authenticateToken, requireRole('supplier'));
 router.get('/my-products', getMyProduct);
+router.post('/upload-image', uploadProductImage);
 router.post('/', addProduct);
 
 router.put('/:id', editProduct);

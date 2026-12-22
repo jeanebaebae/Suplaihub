@@ -4,7 +4,8 @@ import com.google.gson.annotations.SerializedName
 
 data class CategoryDto(
     val id: String,
-    val name: String
+    val name: String,
+    val slug: String? = null
 )
 
 data class CategoryNameDto(
@@ -14,7 +15,9 @@ data class CategoryNameDto(
 data class UserAddressDto(
     @SerializedName("full_name")
     val fullName: String? = null,
-    val address: String? = null
+    val address: String? = null,
+    @SerializedName("avatar_url")
+    val avatarUrl: String? = null
 )
 
 data class SupplierNameDto(
@@ -32,6 +35,8 @@ data class ProductDto(
     val price: Double,
     val stock: Int,
     val unit: String? = null,
+    @SerializedName("image_url")
+    val imageUrl: String? = null,
     @SerializedName("is_active")
     val isActive: Boolean = true,
     @SerializedName("created_at")
@@ -47,7 +52,9 @@ data class CreateProductRequest(
     val description: String? = null,
     val price: Double,
     val stock: Int,
-    val unit: String? = null
+    val unit: String? = null,
+    @SerializedName("image_url")
+    val imageUrl: String? = null
 )
 
 data class UpdateProductRequest(
@@ -58,6 +65,24 @@ data class UpdateProductRequest(
     val price: Double? = null,
     val stock: Int? = null,
     val unit: String? = null,
+    @SerializedName("image_url")
+    val imageUrl: String? = null,
     @SerializedName("is_active")
     val isActive: Boolean? = null
+)
+
+data class UploadProductImageRequest(
+    @SerializedName("image_base64")
+    val imageBase64: String,
+    @SerializedName("mime_type")
+    val mimeType: String,
+    @SerializedName("file_name")
+    val fileName: String? = null
+)
+
+data class UploadProductImageData(
+    @SerializedName("image_url")
+    val imageUrl: String,
+    @SerializedName("full_url")
+    val fullUrl: String
 )
